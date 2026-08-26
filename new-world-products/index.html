@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 продуктов Нового Света</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,500&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --amate:#E6D9BC;
+  --amate-lt:#F1E8D3;
+  --amate-dk:#D6C6A2;
+  --ink:#1E1810;
+  --ink-soft:#5E5140;
+  --maya:#175F79;
+  --maya-lt:#2E8AA8;
+  --cochineal:#A32438;
+  --maize:#D89A11;
+  --jade:#2E6B4F;
+  --shadow:rgba(30,24,16,.14);
+  --r:3px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--amate);
+  color:var(--ink);
+  font-family:"Golos Text","Segoe UI",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(circle at 12% 20%, rgba(160,140,100,.18) 0 1px, transparent 1px),
+                   radial-gradient(circle at 68% 74%, rgba(160,140,100,.14) 0 1px, transparent 1px);
+  background-size:37px 41px, 53px 59px;
+}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px;}
+
+a{color:var(--maya);}
+:focus-visible{outline:3px solid var(--cochineal);outline-offset:2px;}
+
+/* ---------- HERO ---------- */
+.hero{padding:70px 0 46px;}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--cochineal);
+  display:flex;align-items:center;gap:12px;margin:0 0 22px;
+}
+.eyebrow::after{content:"";flex:1;height:2px;background:var(--cochineal);opacity:.35;}
+h1{
+  font-family:Alegreya,Georgia,serif;font-weight:800;
+  font-size:clamp(2.5rem,7.2vw,5.1rem);line-height:.98;
+  letter-spacing:-.02em;margin:0 0 26px;max-width:16ch;
+}
+h1 em{font-style:italic;font-weight:500;color:var(--maya);}
+.thesis{
+  font-family:Alegreya,Georgia,serif;font-size:clamp(1.15rem,2.4vw,1.5rem);
+  line-height:1.5;max-width:56ch;margin:0 0 14px;color:var(--ink);
+}
+.thesis-sub{max-width:60ch;color:var(--ink-soft);font-size:.95rem;margin:0;}
+
+/* ---------- LEGEND ---------- */
+.legend{
+  margin:44px 0 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  padding:22px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 34px;
+}
+.legend h2{
+  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px;
+}
+.legend-row{display:flex;align-items:center;gap:12px;margin-bottom:7px;font-size:.9rem;}
+.legend-row span{color:var(--ink-soft);}
+
+/* ---------- KERNELS ---------- */
+.kernels{display:inline-flex;gap:4px;flex-shrink:0;}
+.kernels i{
+  width:11px;height:14px;display:block;
+  border:1.5px solid var(--ink);
+  border-radius:50% 50% 42% 42%/58% 58% 42% 42%;
+  background:transparent;opacity:.28;
+}
+.kernels i.on{background:var(--maize);opacity:1;}
+
+/* ---------- CONTROLS ---------- */
+.controls{
+  position:sticky;top:0;z-index:10;background:var(--amate);
+  border-bottom:2px solid var(--ink);padding:14px 0 13px;margin-top:52px;
+}
+.controls-inner{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.search{
+  flex:1 1 210px;min-width:0;font:inherit;font-size:.9rem;padding:9px 13px;
+  border:2px solid var(--ink);border-radius:var(--r);background:var(--amate-lt);color:var(--ink);
+}
+.search::placeholder{color:var(--ink-soft);}
+.chips{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{
+  font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;
+  padding:7px 13px;border:2px solid var(--ink);border-radius:var(--r);
+  background:transparent;color:var(--ink);transition:background .15s,color .15s;
+}
+.chip:hover{background:var(--amate-dk);}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--amate-lt);}
+.count{
+  font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:700;
+  letter-spacing:.06em;color:var(--ink-soft);margin-left:auto;white-space:nowrap;
+}
+
+/* ---------- LIST ---------- */
+.list{list-style:none;margin:0;padding:0;}
+.entry{
+  display:grid;grid-template-columns:74px 1fr 190px;gap:0 20px;
+  padding:22px 12px 22px 0;border-bottom:1px solid rgba(30,24,16,.18);
+  transition:background .18s;
+}
+.entry:hover{background:var(--amate-lt);}
+.entry.hide{display:none;}
+.no{
+  font-family:Alegreya,Georgia,serif;font-size:2.15rem;font-weight:800;line-height:1;
+  color:var(--maya);letter-spacing:-.03em;padding-top:2px;
+}
+.name{font-family:Alegreya,Georgia,serif;font-size:1.5rem;font-weight:700;line-height:1.15;margin:0 0 3px;}
+.alt{font-weight:500;font-style:italic;font-size:1.05rem;color:var(--ink-soft);}
+.origin{
+  font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:500;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--cochineal);margin:0 0 8px;
+}
+.note{margin:0;font-size:.93rem;color:var(--ink-soft);max-width:60ch;}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:11px;padding-top:5px;}
+.tag{
+  font-family:"JetBrains Mono",monospace;font-size:.66rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;padding:4px 8px;border-radius:var(--r);white-space:nowrap;
+  border:1.5px solid currentColor;
+}
+.t-osnova{color:var(--jade);}
+.t-ovoshi{color:var(--maya);}
+.t-frukty{color:var(--cochineal);}
+.t-orehi{color:#8A5A12;}
+.t-vkus{color:#7A3E8C;}
+.t-napitki{color:#1A6F86;}
+.t-zhivotnye{color:#8B4A2B;}
+
+.empty{padding:56px 0;text-align:center;color:var(--ink-soft);font-family:Alegreya,serif;font-size:1.3rem;}
+.empty.hide{display:none;}
+
+/* ---------- SECTIONS ---------- */
+section{padding:64px 0 0;}
+.sec-head{
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cochineal);display:flex;align-items:center;gap:12px;margin:0 0 20px;
+}
+.sec-head::after{content:"";flex:1;height:2px;background:var(--cochineal);opacity:.35;}
+h2.big{font-family:Alegreya,Georgia,serif;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;line-height:1.05;margin:0 0 16px;letter-spacing:-.02em;}
+.lead{max-width:62ch;color:var(--ink-soft);margin:0 0 28px;}
+
+.also{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px;}
+.also li{padding:13px 15px;background:var(--amate-lt);border-left:3px solid var(--jade);font-size:.9rem;}
+.also b{font-family:Alegreya,serif;font-size:1.08rem;font-weight:700;display:block;}
+.also span{color:var(--ink-soft);}
+
+/* ---------- MYTHS (dark panel) ---------- */
+.myths{background:var(--ink);color:var(--amate-lt);margin-top:70px;padding:60px 0 64px;position:relative;z-index:1;}
+.myths .sec-head{color:var(--maize);}
+.myths .sec-head::after{background:var(--maize);}
+.myths h2{color:var(--amate-lt);}
+.myths .lead{color:rgba(241,232,211,.66);}
+.myth-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:rgba(241,232,211,.18);border:1px solid rgba(241,232,211,.18);}
+.myth-grid li{background:var(--ink);padding:15px;}
+.myth-grid b{font-family:Alegreya,serif;font-size:1.15rem;font-weight:700;text-decoration:line-through;text-decoration-color:var(--cochineal);text-decoration-thickness:2px;display:block;margin-bottom:3px;}
+.myth-grid span{font-size:.8rem;color:rgba(241,232,211,.6);}
+
+/* ---------- NUANCE + FOOTER ---------- */
+.nuance{border-left:3px solid var(--maize);padding:4px 0 4px 20px;max-width:66ch;margin:30px 0 0;color:var(--ink-soft);font-size:.94rem;}
+footer{padding:52px 0 70px;color:var(--ink-soft);font-size:.82rem;border-top:2px solid var(--ink);margin-top:64px;}
+
+@media(max-width:760px){
+  .entry{grid-template-columns:52px 1fr;gap:0 14px;}
+  .no{font-size:1.6rem;}
+  .meta{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding-top:12px;}
+  .count{width:100%;margin:2px 0 0;text-align:left;}
+  .hero{padding:46px 0 30px;}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .entry{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards;}
+  @keyframes rise{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Колумбов обмен · после 1492 года</p>
+    <h1>Пятьдесят продуктов, которых в Старом Свете <em>не существовало</em></h1>
+    <p class="thesis">До возвращения первых кораблей из Америки ни один человек в Европе, Азии и Африке не пробовал ни картофеля, ни томата, ни шоколада, ни острого перца. Сегодня без них не собирается ни одна национальная кухня — включая те, что кажутся древними.</p>
+    <p class="thesis-sub">Список отсортирован по влиянию на современный стол: сколько людей едят это сегодня, регулярно и по всему миру. Не по вкусу, не по древности и не по объёму урожая в тоннах.</p>
+
+    <div class="legend">
+      <div>
+        <h2>Шкала влияния</h2>
+        <div class="legend-row"><span class="kernels" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>без него мировое питание было бы другим</span></div>
+        <div class="legend-row"><span class="kernels" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>массовый, есть почти в каждой стране</span></div>
+        <div class="legend-row"><span class="kernels" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span>узнаваемый, но не базовый</span></div>
+        <div class="legend-row"><span class="kernels" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span>нишевый или региональный</span></div>
+      </div>
+      <div>
+        <h2>Как пользоваться</h2>
+        <p style="margin:0;font-size:.9rem;color:var(--ink-soft)">Фильтры ниже переключают категории и порог влияния. Поиск ищет по названию, синониму и родине растения — например, «Анды», «Мексика» или «орех».</p>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="controls">
+  <div class="controls-inner">
+    <input class="search" id="q" type="search" placeholder="Поиск: название, синоним, родина…" aria-label="Поиск по списку">
+    <div class="chips" id="cats" role="group" aria-label="Категории">
+      <button class="chip" data-cat="all" aria-pressed="true">Все</button>
+      <button class="chip" data-cat="osnova" aria-pressed="false">Основа</button>
+      <button class="chip" data-cat="ovoshi" aria-pressed="false">Овощи</button>
+      <button class="chip" data-cat="frukty" aria-pressed="false">Фрукты</button>
+      <button class="chip" data-cat="orehi" aria-pressed="false">Орехи и бобы</button>
+      <button class="chip" data-cat="vkus" aria-pressed="false">Вкус</button>
+      <button class="chip" data-cat="napitki" aria-pressed="false">Напитки</button>
+      <button class="chip" data-cat="zhivotnye" aria-pressed="false">Животные</button>
+    </div>
+    <div class="chips" id="ranks" role="group" aria-label="Порог влияния">
+      <button class="chip" data-rank="0" aria-pressed="true">Любое влияние</button>
+      <button class="chip" data-rank="4" aria-pressed="false">4 и выше</button>
+      <button class="chip" data-rank="5" aria-pressed="false">Только 5</button>
+    </div>
+    <p class="count" id="count">50 из 50</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <ul class="list" id="list">
+
+    <li class="entry" data-cat="osnova" data-rank="5" data-text="кукуруза маис мезоамерика мексика попкорн крахмал">
+      <div class="no">01</div>
+      <div>
+        <h3 class="name">Кукуруза <span class="alt">маис</span></h3>
+        <p class="origin">Мезоамерика</p>
+        <p class="note">Самая массовая зерновая культура планеты — около 1,2 млрд тонн в год. Больше половины уходит на корм скоту, остальное — крахмал, сироп, масло, спирт и топливо. Практически всё мясо, которое ест мир, сначала было кукурузой.</p>
+      </div>
+      <div class="meta"><span class="tag t-osnova">Основа</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="osnova" data-rank="5" data-text="картофель картошка анды перу боливия">
+      <div class="no">02</div>
+      <div>
+        <h3 class="name">Картофель</h3>
+        <p class="origin">Анды: Перу и Боливия</p>
+        <p class="note">Четвёртая продовольственная культура мира. Дал Северной Европе вдвое больше калорий с гектара, чем зерно, и напрямую повлиял на рост населения в XVIII–XIX веках. Ирландский голод 1845 года — обратная сторона той же зависимости.</p>
+      </div>
+      <div class="meta"><span class="tag t-osnova">Основа</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="ovoshi" data-rank="5" data-text="помидор томат анды мексика паста кетчуп">
+      <div class="no">03</div>
+      <div>
+        <h3 class="name">Помидор <span class="alt">томат</span></h3>
+        <p class="origin">Анды, окультурен в Мексике</p>
+        <p class="note">Итальянская, испанская, ближневосточная и индийская кухни в нынешнем виде без него просто не собираются. В Европе полтора века считался ядовитым и выращивался как декоративное растение.</p>
+      </div>
+      <div class="meta"><span class="tag t-ovoshi">Овощи</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="vkus" data-rank="5" data-text="перец чили паприка болгарский стручковый мексика боливия острый">
+      <div class="no">04</div>
+      <div>
+        <h3 class="name">Перец стручковый <span class="alt">чили, паприка, болгарский</span></h3>
+        <p class="origin">Мексика и Боливия</p>
+        <p class="note">Вся острота мира — индийская, сычуаньская, корейская, тайская, венгерская — младше 1492 года. До этого жгучесть в Старом Свете давали только чёрный перец, горчица и имбирь, и стоили они несравнимо дороже.</p>
+      </div>
+      <div class="meta"><span class="tag t-vkus">Вкус</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="osnova" data-rank="5" data-text="маниок кассава тапиока юка бразилия африка">
+      <div class="no">05</div>
+      <div>
+        <h3 class="name">Маниок <span class="alt">кассава, тапиока</span></h3>
+        <p class="origin">Бразилия</p>
+        <p class="note">Базовая калория для сотен миллионов людей в Африке — Нигерия сегодня крупнейший производитель в мире. Растёт на бедных почвах, переносит засуху, но требует правильной обработки: в сыром виде корень ядовит.</p>
+      </div>
+      <div class="meta"><span class="tag t-osnova">Основа</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="orehi" data-rank="5" data-text="фасоль обыкновенная мезоамерика анды белок бобы">
+      <div class="no">06</div>
+      <div>
+        <h3 class="name">Фасоль обыкновенная</h3>
+        <p class="origin">Мезоамерика и Анды</p>
+        <p class="note">Главный бобовый источник белка для Латинской Америки, Восточной Африки и Балкан. В Старом Свете были горох, чечевица, нут и бобы, но не фасоль — та, что в консервной банке и в чили кон карне.</p>
+      </div>
+      <div class="meta"><span class="tag t-orehi">Орехи и бобы</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="vkus" data-rank="5" data-text="какао шоколад мезоамерика ацтеки амазония">
+      <div class="no">07</div>
+      <div>
+        <h3 class="name">Какао</h3>
+        <p class="origin">Амазония, окультурено в Мезоамерике</p>
+        <p class="note">У ацтеков — горький ритуальный напиток и одновременно валюта. Сегодня шоколадная индустрия оценивается в сотни миллиардов долларов, а сами бобы выращивают в основном в Западной Африке.</p>
+      </div>
+      <div class="meta"><span class="tag t-vkus">Вкус</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="orehi" data-rank="5" data-text="арахис земляной орех боливия парагвай паста масло">
+      <div class="no">08</div>
+      <div>
+        <h3 class="name">Арахис <span class="alt">земляной орех</span></h3>
+        <p class="origin">Боливия и Парагвай</p>
+        <p class="note">Около 50 млн тонн в год; крупнейшие производители — Китай и Индия, а не Америка. Масло, паста, снеки, соусы Юго-Восточной Азии и половина африканских рагу.</p>
+      </div>
+      <div class="meta"><span class="tag t-orehi">Орехи и бобы</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="orehi" data-rank="5" data-text="подсолнечник семечки масло северная америка россия украина">
+      <div class="no">09</div>
+      <div>
+        <h3 class="name">Подсолнечник</h3>
+        <p class="origin">Северная Америка</p>
+        <p class="note">Одно из главных растительных масел мира. Парадокс: в Европу он приехал как садовый цветок, а масличные сорта вывели уже в Российской империи в XIX веке — и вернули обратно в Америку.</p>
+      </div>
+      <div class="meta"><span class="tag t-orehi">Орехи и бобы</span><span class="kernels" role="img" aria-label="Влияние: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="osnova" data-rank="4" data-text="батат сладкий картофель центральная америка китай">
+      <div class="no">10</div>
+      <div>
+        <h3 class="name">Батат <span class="alt">сладкий картофель</span></h3>
+        <p class="origin">Центральная и Южная Америка</p>
+        <p class="note">Около 90 млн тонн в год, из них большая часть — в Китае. Ботанически не родственник картофеля: тот из паслёновых, батат — из вьюнковых.</p>
+      </div>
+      <div class="meta"><span class="tag t-osnova">Основа</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="ovoshi" data-rank="4" data-text="тыква кабачок цукини патиссон мезоамерика cucurbita">
+      <div class="no">11</div>
+      <div>
+        <h3 class="name">Тыква, кабачок, патиссон</h3>
+        <p class="origin">Мезоамерика</p>
+        <p class="note">Весь род Cucurbita — американский. Цукини вывели в Италии в XIX веке, но из американского вида. Старому Свету была известна только лагенария — бутылочная тыква, посуда чаще, чем еда.</p>
+      </div>
+      <div class="meta"><span class="tag t-ovoshi">Овощи</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="vkus" data-rank="4" data-text="ваниль мексика орхидея мадагаскар">
+      <div class="no">12</div>
+      <div>
+        <h3 class="name">Ваниль</h3>
+        <p class="origin">Мексика</p>
+        <p class="note">Самая массовая вкусовая добавка в кондитерке мира. Столетиями плантации вне Мексики не плодоносили: местную орхидею опыляет местная пчела. Ручное опыление придумал в 1841 году раб с Реюньона Эдмон Альбиус — двенадцати лет от роду.</p>
+      </div>
+      <div class="meta"><span class="tag t-vkus">Вкус</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="4" data-text="ананас бразилия парагвай консервы гавайи">
+      <div class="no">13</div>
+      <div>
+        <h3 class="name">Ананас</h3>
+        <p class="origin">Бразилия и Парагвай</p>
+        <p class="note">В XVII веке в Европе — символ роскоши, который сдавали напрокат для украшения стола. Консервированные кольца сделали его массовым к 1920-м годам.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="4" data-text="авокадо мексика гуакамоле аллигаторова груша">
+      <div class="no">14</div>
+      <div>
+        <h3 class="name">Авокадо</h3>
+        <p class="origin">Мексика</p>
+        <p class="note">Почти все коммерческие авокадо мира — потомки одного дерева сорта Хасс, выращенного в Калифорнии в 1920-х. Взрывной рост спроса с 2000-х превратил его в отдельную экспортную отрасль Мичоакана.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="zhivotnye" data-rank="4" data-text="индейка индюк мексика птица рождество">
+      <div class="no">15</div>
+      <div>
+        <h3 class="name">Индейка</h3>
+        <p class="origin">Мексика</p>
+        <p class="note">Одомашнена задолго до ацтеков. Вторая по массовости домашняя птица Запада и обязательное блюдо двух главных праздничных столов — американского Дня благодарения и британского Рождества.</p>
+      </div>
+      <div class="meta"><span class="tag t-zhivotnye">Животные</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="4" data-text="земляника клубника садовая чили виргиния ягода">
+      <div class="no">16</div>
+      <div>
+        <h3 class="name">Земляника садовая <span class="alt">клубника</span></h3>
+        <p class="origin">Гибрид чилийского и виргинского видов</p>
+        <p class="note">Крупная ягода из магазина не существовала до XVIII века: её случайно получили во Франции, скрестив два американских вида. Европейская лесная земляника была вчетверо мельче.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="orehi" data-rank="4" data-text="кешью бразилия индия вьетнам орех">
+      <div class="no">17</div>
+      <div>
+        <h3 class="name">Кешью</h3>
+        <p class="origin">Северо-восток Бразилии</p>
+        <p class="note">Входит в тройку самых потребляемых орехов мира. Португальцы завезли его в Гоа, и сегодня основное производство — в Индии, Вьетнаме и Западной Африке.</p>
+      </div>
+      <div class="meta"><span class="tag t-orehi">Орехи и бобы</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="4" data-text="виноград американский изабелла конкорд филлоксера подвои vitis labrusca">
+      <div class="no">18</div>
+      <div>
+        <h3 class="name">Виноград американский <span class="alt">Изабелла, Конкорд</span></h3>
+        <p class="origin">Восток Северной Америки</p>
+        <p class="note">Отдельные виды с «лисьим» вкусом — основа американского виноградного сока и желе. Главное же: их корни устойчивы к филлоксере, и в 1880-х прививка на американские подвои спасла европейское виноделие от полного уничтожения.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="3" data-text="папайя центральная америка папаин">
+      <div class="no">19</div>
+      <div>
+        <h3 class="name">Папайя</h3>
+        <p class="origin">Центральная Америка</p>
+        <p class="note">Массовый тропический фрукт и источник папаина — фермента, которым размягчают мясо и осветляют пиво. Зелёная папайя в тайском салате сом там — тоже американская гостья.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="3" data-text="голубика высокорослая северная америка ягода черника">
+      <div class="no">20</div>
+      <div>
+        <h3 class="name">Голубика высокорослая</h3>
+        <p class="origin">Северная Америка</p>
+        <p class="note">В Старом Свете были черника и болотная голубика, но культурный куст с крупной ягодой вывели в США только в 1910-х. Именно он занял полки супермаркетов по всему миру.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="3" data-text="клюква крупноплодная северная америка морс сок">
+      <div class="no">21</div>
+      <div>
+        <h3 class="name">Клюква крупноплодная</h3>
+        <p class="origin">Северная Америка</p>
+        <p class="note">Болотная клюква Евразии съедобна и известна давно, но соки, морсы и сушёная ягода делаются из американского вида, который вдвое крупнее и куда урожайнее.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="3" data-text="маракуйя пассифлора страстоцвет южная америка сок">
+      <div class="no">22</div>
+      <div>
+        <h3 class="name">Маракуйя <span class="alt">пассифлора</span></h3>
+        <p class="origin">Южная Америка</p>
+        <p class="note">Сок и вкусовая основа десертов от Бразилии до Австралии. Название «плод страсти» дали миссионеры: в строении цветка они разглядели орудия распятия.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="3" data-text="гуава центральная америка индия">
+      <div class="no">23</div>
+      <div>
+        <h3 class="name">Гуава</h3>
+        <p class="origin">Центральная Америка</p>
+        <p class="note">Огромное потребление в Индии, Юго-Восточной Азии и на Кубе. Витамина C в ней в несколько раз больше, чем в апельсине.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="vkus" data-rank="3" data-text="кленовый сироп канада квебек клён">
+      <div class="no">24</div>
+      <div>
+        <h3 class="name">Кленовый сироп</h3>
+        <p class="origin">Северо-восток США и Канада</p>
+        <p class="note">Технологию выпаривания сока сахарного клёна европейцы переняли у индейцев. Канада даёт около 70% мирового производства и держит стратегический резерв сиропа — буквально, по образцу нефтяного.</p>
+      </div>
+      <div class="meta"><span class="tag t-vkus">Вкус</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="orehi" data-rank="3" data-text="пекан юг сша мексика орех пирог">
+      <div class="no">25</div>
+      <div>
+        <h3 class="name">Пекан</h3>
+        <p class="origin">Юг США и северная Мексика</p>
+        <p class="note">Базовый орех американской выпечки. Родственник грецкого, но мягче и жирнее; за пределами Америки долго оставался редкостью, сейчас его активно скупает Китай.</p>
+      </div>
+      <div class="meta"><span class="tag t-orehi">Орехи и бобы</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="vkus" data-rank="3" data-text="душистый перец ямайский пимент allspice маринад">
+      <div class="no">26</div>
+      <div>
+        <h3 class="name">Душистый перец <span class="alt">ямайский, пимент</span></h3>
+        <p class="origin">Ямайка и Центральная Америка</p>
+        <p class="note">Стандартная специя европейских маринадов, колбас и пряников. Единственная широко используемая пряность, которую до сих пор выращивают почти исключительно в Западном полушарии.</p>
+      </div>
+      <div class="meta"><span class="tag t-vkus">Вкус</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="osnova" data-rank="3" data-text="киноа квиноа анды суперфуд перу боливия">
+      <div class="no">27</div>
+      <div>
+        <h3 class="name">Киноа</h3>
+        <p class="origin">Анды</p>
+        <p class="note">Тысячи лет была локальной культурой, после 2000-х стала мировым «суперфудом». Резкий рост экспортных цен заметно ударил по тем, для кого она была повседневной едой.</p>
+      </div>
+      <div class="meta"><span class="tag t-osnova">Основа</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="orehi" data-rank="3" data-text="чиа шалфей испанский мексика гватемала семена">
+      <div class="no">28</div>
+      <div>
+        <h3 class="name">Чиа</h3>
+        <p class="origin">Мексика и Гватемала</p>
+        <p class="note">Древняя ацтекская культура, почти уничтоженная испанцами как «языческая», и современный хит здорового питания. Семена в воде образуют гель — на этом построена половина рецептов с ними.</p>
+      </div>
+      <div class="meta"><span class="tag t-orehi">Орехи и бобы</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="napitki" data-rank="3" data-text="агава текила мескаль сироп мексика">
+      <div class="no">29</div>
+      <div>
+        <h3 class="name">Агава</h3>
+        <p class="origin">Мексика</p>
+        <p class="note">Целая алкогольная категория — текила и мескаль — плюс сироп агавы как сахарозаменитель. Индейцы делали из сока слабоалкогольное пульке задолго до появления перегонного куба.</p>
+      </div>
+      <div class="meta"><span class="tag t-napitki">Напитки</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="napitki" data-rank="3" data-text="мате матэ падуб парагвайский аргентина уругвай">
+      <div class="no">30</div>
+      <div>
+        <h3 class="name">Мате</h3>
+        <p class="origin">Парагвай, юг Бразилии</p>
+        <p class="note">Национальный напиток Аргентины, Уругвая и Парагвая, где потребление на душу превосходит кофе. Сирия — крупнейший импортёр за пределами Южной Америки, наследие эмиграции XIX века.</p>
+      </div>
+      <div class="meta"><span class="tag t-napitki">Напитки</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="napitki" data-rank="3" data-text="гуарана амазония бразилия энергетик кофеин">
+      <div class="no">31</div>
+      <div>
+        <h3 class="name">Гуарана</h3>
+        <p class="origin">Амазония</p>
+        <p class="note">В семенах вдвое больше кофеина, чем в кофейном зерне. Основа бразильских газировок и половины мирового рынка энергетиков.</p>
+      </div>
+      <div class="meta"><span class="tag t-napitki">Напитки</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="orehi" data-rank="3" data-text="бразильский орех амазония боливия селен">
+      <div class="no">32</div>
+      <div>
+        <h3 class="name">Бразильский орех</h3>
+        <p class="origin">Амазония</p>
+        <p class="note">Практически не поддаётся плантационному выращиванию: дерево опыляет только крупная местная пчела, а семена разносит агути. Почти весь урожай в мире до сих пор собирают в дикому лесу.</p>
+      </div>
+      <div class="meta"><span class="tag t-orehi">Орехи и бобы</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="vkus" data-rank="3" data-text="стевия парагвай сахарозаменитель подсластитель">
+      <div class="no">33</div>
+      <div>
+        <h3 class="name">Стевия</h3>
+        <p class="origin">Парагвай и Бразилия</p>
+        <p class="note">Слаще сахара в сотни раз при нулевой калорийности. С 2008 года разрешена как пищевая добавка в США и ЕС и быстро вошла в состав массовых напитков «без сахара».</p>
+      </div>
+      <div class="meta"><span class="tag t-vkus">Вкус</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="orehi" data-rank="3" data-text="фасоль лима лунообразная перу бобы">
+      <div class="no">34</div>
+      <div>
+        <h3 class="name">Фасоль лима <span class="alt">лунообразная</span></h3>
+        <p class="origin">Перу и Мезоамерика</p>
+        <p class="note">Отдельный вид, окультуренный независимо от обычной фасоли. Массово идёт в заморозку и консервы, особенно в США и Западной Африке.</p>
+      </div>
+      <div class="meta"><span class="tag t-orehi">Орехи и бобы</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="vkus" data-rank="3" data-text="аннато ачиоте краситель e160b чеддер">
+      <div class="no">35</div>
+      <div>
+        <h3 class="name">Аннато <span class="alt">ачиоте, E160b</span></h3>
+        <p class="origin">Тропическая Америка</p>
+        <p class="note">Оранжево-красный краситель из семян. Именно из-за него чеддер, глостер и множество сливочных масел и снеков имеют неестественно рыжий цвет.</p>
+      </div>
+      <div class="meta"><span class="tag t-vkus">Вкус</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="vkus" data-rank="3" data-text="чикле сапподилла жевательная резинка мексика">
+      <div class="no">36</div>
+      <div>
+        <h3 class="name">Чикле <span class="alt">смола саподиллы</span></h3>
+        <p class="origin">Юкатан и Гватемала</p>
+        <p class="note">Исходное сырьё жевательной резинки: майя жевали его задолго до того, как в 1860-х на нём построили американскую индустрию. Сегодня основу делают из синтетики, но привычка — оттуда.</p>
+      </div>
+      <div class="meta"><span class="tag t-vkus">Вкус</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="3" data-text="асаи амазония бразилия пальма ягода">
+      <div class="no">37</div>
+      <div>
+        <h3 class="name">Асаи</h3>
+        <p class="origin">Устье Амазонки</p>
+        <p class="note">Плоды пальмы, до 2000-х известные только на севере Бразилии. Мода на «боул с асаи» превратила их в экспортный товар за одно десятилетие.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="zhivotnye" data-rank="3" data-text="мускусная утка индоутка южная америка птица">
+      <div class="no">38</div>
+      <div>
+        <h3 class="name">Мускусная утка <span class="alt">индоутка</span></h3>
+        <p class="origin">Южная и Центральная Америка</p>
+        <p class="note">Одомашнена индейцами задолго до Колумба. Сегодня разводится по всей Евразии, а скрещённая с обычной уткой даёт мулардов — основное сырьё для фуа-гра.</p>
+      </div>
+      <div class="meta"><span class="tag t-zhivotnye">Животные</span><span class="kernels" role="img" aria-label="Влияние: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="ovoshi" data-rank="2" data-text="топинамбур земляная груша северная америка">
+      <div class="no">39</div>
+      <div>
+        <h3 class="name">Топинамбур <span class="alt">земляная груша</span></h3>
+        <p class="origin">Северная Америка</p>
+        <p class="note">Попал в Европу около 1605 года — раньше картофеля, но проиграл ему конкуренцию и остался нишевым. Запасает инулин вместо крахмала, поэтому востребован в диабетическом питании.</p>
+      </div>
+      <div class="meta"><span class="tag t-ovoshi">Овощи</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="2" data-text="питайя драконий фрукт кактус вьетнам">
+      <div class="no">40</div>
+      <div>
+        <h3 class="name">Питайя <span class="alt">драконий фрукт</span></h3>
+        <p class="origin">Центральная Америка</p>
+        <p class="note">Плод кактуса с американской родиной, но главный производитель и экспортёр сегодня — Вьетнам. Классический пример культуры, полностью «переехавшей» в Азию.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="ovoshi" data-rank="2" data-text="томатильо физалис мексика сальса верде">
+      <div class="no">41</div>
+      <div>
+        <h3 class="name">Томатильо</h3>
+        <p class="origin">Мексика</p>
+        <p class="note">Кислый зелёный плод в бумажной оболочке — основа сальсы верде. В мексиканской кухне использовался раньше томата и до сих пор не заменён им.</p>
+      </div>
+      <div class="meta"><span class="tag t-ovoshi">Овощи</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="ovoshi" data-rank="2" data-text="чайот мексиканский огурец мексика">
+      <div class="no">42</div>
+      <div>
+        <h3 class="name">Чайот <span class="alt">мексиканский огурец</span></h3>
+        <p class="origin">Мезоамерика</p>
+        <p class="note">Тыквенное с одним крупным семенем. Прижился в Юго-Восточной Азии и на Кавказе настолько, что там его считают местным.</p>
+      </div>
+      <div class="meta"><span class="tag t-ovoshi">Овощи</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="ovoshi" data-rank="2" data-text="опунция нопаль кактус мексика тунас">
+      <div class="no">43</div>
+      <div>
+        <h3 class="name">Опунция <span class="alt">нопаль</span></h3>
+        <p class="origin">Мексика</p>
+        <p class="note">Едят и стебли-лепёшки, и плоды. Завезённая в Средиземноморье, стала настолько привычной, что «сицилийский» опунциевый фрукт мало кто считает американским.</p>
+      </div>
+      <div class="meta"><span class="tag t-ovoshi">Овощи</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="osnova" data-rank="2" data-text="амарант щирица мексика зерно ацтеки">
+      <div class="no">44</div>
+      <div>
+        <h3 class="name">Амарант</h3>
+        <p class="origin">Мексика и Анды</p>
+        <p class="note">Одна из главных зерновых культур ацтеков, запрещённая испанцами за роль в ритуалах. Сейчас возвращается как безглютеновая крупа.</p>
+      </div>
+      <div class="meta"><span class="tag t-osnova">Основа</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="osnova" data-rank="2" data-text="дикий рис цицания северная америка канада">
+      <div class="no">45</div>
+      <div>
+        <h3 class="name">Дикий рис <span class="alt">цицания</span></h3>
+        <p class="origin">Великие озёра</p>
+        <p class="note">Настоящему рису не родственник вовсе. Традиционная еда оджибве, которую до сих пор частично собирают вручную с лодок.</p>
+      </div>
+      <div class="meta"><span class="tag t-osnova">Основа</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="2" data-text="гуанабана сметанное яблоко соусеп аннона">
+      <div class="no">46</div>
+      <div>
+        <h3 class="name">Гуанабана <span class="alt">сметанное яблоко</span></h3>
+        <p class="origin">Карибы и Центральная Америка</p>
+        <p class="note">Крупный колючий плод с кремовой мякотью. Практически не переносит транспортировку, поэтому за пределами тропиков известен в основном как сок и мороженое.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="2" data-text="черимойя аннона анды перу эквадор">
+      <div class="no">47</div>
+      <div>
+        <h3 class="name">Черимойя</h3>
+        <p class="origin">Анды: Перу и Эквадор</p>
+        <p class="note">Марк Твен называл её самым вкусным фруктом из всех, что знает человек. Выращивается в Испании, Чили и Калифорнии, но остаётся деликатесом из-за хрупкости плодов.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="2" data-text="физалис перуанский голден берри физалис ягода">
+      <div class="no">48</div>
+      <div>
+        <h3 class="name">Физалис перуанский <span class="alt">голден берри</span></h3>
+        <p class="origin">Анды</p>
+        <p class="note">Оранжевая ягода в бумажном фонарике — та самая, что кладут на пирожные в кондитерских. Массово выращивается в Колумбии на экспорт в Европу.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="ovoshi" data-rank="2" data-text="хикама гикама мексиканская репа мексика">
+      <div class="no">49</div>
+      <div>
+        <h3 class="name">Хикама <span class="alt">мексиканская репа</span></h3>
+        <p class="origin">Мексика</p>
+        <p class="note">Сочный сладковатый корнеплод, который едят сырым с лаймом и чили. Испанцы завезли его на Филиппины, откуда он разошёлся по всей Юго-Восточной Азии.</p>
+      </div>
+      <div class="meta"><span class="tag t-ovoshi">Овощи</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+    <li class="entry" data-cat="frukty" data-rank="2" data-text="ацерола барбадосская вишня витамин c карибы">
+      <div class="no">50</div>
+      <div>
+        <h3 class="name">Ацерола <span class="alt">барбадосская вишня</span></h3>
+        <p class="origin">Карибы и север Южной Америки</p>
+        <p class="note">Один из рекордсменов по содержанию витамина C — в десятки раз выше, чем у цитрусовых. Из-за этого чаще встречается в составе добавок, чем на прилавке.</p>
+      </div>
+      <div class="meta"><span class="tag t-frukty">Фрукты</span><span class="kernels" role="img" aria-label="Влияние: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+    </li>
+
+  </ul>
+  <p class="empty hide" id="empty">Ничего не нашлось. Снимите фильтры или измените запрос.</p>
+
+  <section>
+    <p class="sec-head">Не вошли в пятьдесят</p>
+    <h2 class="big">Тоже оттуда</h2>
+    <p class="lead">Продукты того же происхождения, которые остались слишком локальными, слишком специальными или перестали быть едой.</p>
+    <ul class="also">
+      <li><b>Морская свинка (куй)</b><span>Анды. До сих пор мясное животное в Перу и Эквадоре</span></li>
+      <li><b>Тамарилло</b><span>Анды. «Древесный томат», популярен в Новой Зеландии</span></li>
+      <li><b>Лукума</b><span>Перу. Главный вкус мороженого в Лиме</span></li>
+      <li><b>Наранхилья</b><span>Колумбия и Эквадор. Кислый сок лулу</span></li>
+      <li><b>Ока, улюко, машуа, арракача</b><span>Анды. Клубни, так и не вышедшие за пределы региона</span></li>
+      <li><b>Купуасу</b><span>Амазония. Родственник какао со вкусом ближе к фрукту</span></li>
+      <li><b>Мамей, сапота</b><span>Мезоамерика. Основа местных молочных коктейлей</span></li>
+      <li><b>Пепино</b><span>Анды. «Дынная груша»</span></li>
+      <li><b>Эпазот</b><span>Мексика. Обязательная трава к чёрной фасоли</span></li>
+      <li><b>Сарсапарель</b><span>Центральная Америка. Исходный вкус root beer</span></li>
+      <li><b>Канива, тарви</b><span>Анды. Родня киноа и высокобелковый люпин</span></li>
+      <li><b>Кока</b><span>Анды. Листья для жевания и чая; та же строка в истории Coca-Cola</span></li>
+      <li><b>Ирга</b><span>Северная Америка. Ягода, прижившаяся в садах Евразии</span></li>
+      <li><b>Табак</b><span>Америка. Не еда, но самый влиятельный экспорт Нового Света</span></li>
+    </ul>
+    <p class="nuance">Отдельная оговорка: у некоторых позиций новизна была частичной. Европа знала лесную землянику, чернику, болотную клюкву и бутылочную тыкву — но крупноплодные культурные формы пришли из Америки и вытеснили местные почти полностью.</p>
+  </section>
+</div>
+
+<div class="myths">
+  <div class="wrap">
+    <p class="sec-head">Проверка на прочность</p>
+    <h2 class="big">А вот это — не оттуда</h2>
+    <p class="lead">Продукты, которые часто записывают в американские по ошибке. Все они были в Старом Свете задолго до 1492 года.</p>
+    <ul class="myth-grid">
+      <li><b>Бананы</b><span>Юго-Восточная Азия</span></li>
+      <li><b>Кофе</b><span>Эфиопия</span></li>
+      <li><b>Сахарный тростник</b><span>Новая Гвинея</span></li>
+      <li><b>Рис</b><span>Китай</span></li>
+      <li><b>Чёрный перец</b><span>Индия</span></li>
+      <li><b>Огурец</b><span>Индия</span></li>
+      <li><b>Арбуз</b><span>Африка</span></li>
+      <li><b>Кокос</b><span>Индо-Тихоокеанский регион</span></li>
+      <li><b>Ямс</b><span>Африка и Азия — в отличие от батата</span></li>
+      <li><b>Баклажан</b><span>Индия</span></li>
+      <li><b>Гречка</b><span>Юго-Западный Китай</span></li>
+      <li><b>Цитрусовые</b><span>Юго-Восточная Азия</span></li>
+      <li><b>Морковь</b><span>Афганистан и Иран</span></li>
+      <li><b>Чай</b><span>Китай и Бирма</span></li>
+      <li><b>Имбирь и корица</b><span>Южная и Юго-Восточная Азия</span></li>
+      <li><b>Манго</b><span>Индия</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <p>Порядок и оценки влияния — авторская шкала, а не рейтинг по объёму производства. Цифры урожаев приведены округлённо и отражают порядок величины последних лет. Границы «Нового Света» здесь — обе Америки и Карибы; продукты, известные Старому Свету хотя бы в родственной форме, отмечены отдельно.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var list=document.getElementById('list');
+  var entries=Array.prototype.slice.call(list.querySelectorAll('.entry'));
+  var q=document.getElementById('q');
+  var countEl=document.getElementById('count');
+  var emptyEl=document.getElementById('empty');
+  var cat='all', minRank=0;
+
+  entries.forEach(function(el,i){
+    el.style.animationDelay=Math.min(i,14)*28+'ms';
+    el._text=(el.dataset.text+' '+el.textContent).toLowerCase();
+  });
+
+  function apply(){
+    var term=q.value.trim().toLowerCase();
+    var shown=0;
+    entries.forEach(function(el){
+      var ok = (cat==='all'||el.dataset.cat===cat)
+            && (+el.dataset.rank>=minRank)
+            && (!term||el._text.indexOf(term)>-1);
+      el.classList.toggle('hide',!ok);
+      if(ok) shown++;
+    });
+    countEl.textContent=shown+' из '+entries.length;
+    emptyEl.classList.toggle('hide',shown>0);
+  }
+
+  function bind(groupId,handler){
+    var g=document.getElementById(groupId);
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.chip'); if(!b) return;
+      g.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      handler(b); apply();
+    });
+  }
+  bind('cats',function(b){cat=b.dataset.cat;});
+  bind('ranks',function(b){minRank=+b.dataset.rank;});
+  q.addEventListener('input',apply);
+  apply();
+})();
+</script>
+</body>
+</html>
