@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мосбиржа или Global: сколько останется после налогов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF0F4; --sheet:#FBFCFD; --field:#FFFFFF;
+  --ink:#18233B; --ink-2:#48536A; --ink-3:#687288; --rule:#CDD3DD;
+  --accent:#2446A6; --real-usd:#3559C7;
+  --kept:#17806A; --base:#B7DCD2; --track:#E2E6ED; --fees:#BF8718; --taxf:#6C5BB0; --taxr:#B7323E; --lost:#9EA7B7;
+  --warn-bg:#FFF3D6; --warn-ink:#5E4100;
+  --font:"Golos Text","PT Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10141C; --sheet:#171D29; --field:#1D2433;
+    --ink:#E7EBF3; --ink-2:#AEB7C8; --ink-3:#8C96AA; --rule:#2D3649;
+    --accent:#8AA5F8; --real-usd:#86A0F7;
+    --kept:#3CC19A; --base:#1E4B43; --track:#232B3B; --fees:#E3AE3C; --taxf:#A393E6; --taxr:#EE6873; --lost:#586276;
+    --warn-bg:#3A2E12; --warn-ink:#F4D48C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10141C; --sheet:#171D29; --field:#1D2433;
+  --ink:#E7EBF3; --ink-2:#AEB7C8; --ink-3:#8C96AA; --rule:#2D3649;
+  --accent:#8AA5F8; --real-usd:#86A0F7;
+  --kept:#3CC19A; --base:#1E4B43; --track:#232B3B; --fees:#E3AE3C; --taxf:#A393E6; --taxr:#EE6873; --lost:#586276;
+  --warn-bg:#3A2E12; --warn-ink:#F4D48C;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--font)}
+.page{max-width:1320px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 64px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* шапка */
+.top{margin-bottom:26px}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;font-weight:650;letter-spacing:-0.015em;margin:0 0 12px;text-wrap:balance}
+.lede{color:var(--ink-2);margin:0 0 18px;font-size:16px;max-width:66ch}
+.mode{display:inline-flex;flex-wrap:wrap;gap:2px;border:1px solid var(--rule);border-radius:10px;padding:3px;background:var(--field)}
+.mode label{position:relative;display:block}
+.mode input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.mode span{display:block;padding:8px 14px;border-radius:7px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.mode input:checked + span{background:var(--ink);color:var(--paper)}
+.mode input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.mode-hint{font-size:13.5px;color:var(--ink-3);margin:8px 0 0;max-width:72ch}
+.jump{display:none;margin-top:10px;color:var(--accent);font-weight:500}
+
+/* раскладка */
+.layout{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.inputs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);max-height:calc(100vh - 32px);overflow:auto;padding-right:8px;scrollbar-gutter:stable}
+
+/* поля ввода */
+.group{border-top:1px solid var(--rule);padding:8px 0 12px}
+.group:last-of-type{border-bottom:1px solid var(--rule)}
+.group>summary{list-style:none;cursor:pointer;font-weight:600;font-size:15.5px;padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.group>summary::-webkit-details-marker{display:none}
+.group>summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg);margin-right:6px;transition:transform .15s}
+.group[open]>summary::after{transform:rotate(-135deg)}
+.group>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.field{display:grid;gap:4px;margin:10px 0}
+.field>label,.field>.lbl{font-size:13.5px;color:var(--ink-2)}
+.field input[type=number],.field input[type=date],.field select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;min-height:40px}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.field input:disabled{opacity:.6;cursor:not-allowed}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .field{margin:6px 0}
+.hint{font-size:12.5px;color:var(--ink-3);line-height:1.4;margin:2px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;cursor:pointer}
+.check input{margin:2px 0 0;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.check .hint{display:block}
+.mkt{margin:14px 0 4px;font-weight:600;font-size:14px}
+.reset{margin:16px 0 8px;font:inherit;font-weight:500;color:var(--accent);background:none;border:1px solid var(--rule);border-radius:8px;padding:8px 14px;cursor:pointer}
+.reset:hover{border-color:var(--accent)}
+.reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* лист с результатами */
+.results{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,30px);min-width:0}
+h2{font-size:20px;font-weight:600;margin:0 0 4px;letter-spacing:-0.005em}
+h3{font-size:16px;font-weight:600;margin:0 0 10px}
+.note{color:var(--ink-3);font-size:13.5px;margin:0;max-width:78ch}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:12px 16px;margin:0 0 20px;font-size:14px}
+.warn p{margin:0;font-weight:600}
+.warn ul{margin:6px 0 0;padding-left:18px}
+.warn li{margin:3px 0}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:14px 0 6px;font-size:13px;color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{width:14px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.sw.base{background:var(--base)}.sw.kept{background:var(--kept)}.sw.fees{background:var(--fees)}.sw.taxf{background:var(--taxf)}.sw.taxr{background:var(--taxr)}
+.sw.lost{background:repeating-linear-gradient(135deg,var(--lost) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--lost)}
+.sw.ded{background:repeating-linear-gradient(135deg,var(--kept) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--kept)}
+.sw.inv{width:0;height:14px;border-left:2px dashed var(--ink);border-radius:0}
+
+.rows{margin-top:8px}
+.row{padding:14px 0 16px;border-top:1px solid var(--rule)}
+.row-head{display:flex;justify-content:space-between;gap:6px 16px;align-items:flex-end;flex-wrap:wrap}
+.row-name{font-weight:600;font-size:15.5px}
+.row-sub{font-size:13px;color:var(--ink-3)}
+.row-num{text-align:right;margin-left:auto}
+.big{font-size:24px;font-weight:650;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;line-height:1.1}
+.ret{display:block;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bars{position:relative;margin-top:10px}
+.bar{height:24px}
+.rbar{height:5px;margin-top:5px;border-radius:3px;background:var(--track);overflow:hidden}
+.rbar>span{display:block;height:100%;border-radius:3px;transition:width .3s ease}
+.rbar.rub>span{background:var(--ink)}
+.rbar.usd>span{background:var(--real-usd)}
+.real-cap{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:3px;font-size:13.5px;color:var(--ink-2)}
+.real-cap li{display:flex;gap:9px;align-items:baseline}
+.real-cap .sw{width:14px;height:5px;border-radius:2px;transform:translateY(-3px)}
+.sw.rub{background:var(--ink)}.sw.usd{background:var(--real-usd)}
+.real-cap b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.track{display:flex;height:100%;border-radius:5px;overflow:hidden;background:var(--track)}
+.seg{height:100%;flex:none;transition:width .3s ease}
+.seg.base{background:var(--base)}.seg.kept{background:var(--kept)}.seg.fees{background:var(--fees)}.seg.taxf{background:var(--taxf)}.seg.taxr{background:var(--taxr)}
+.seg.lost{background:repeating-linear-gradient(135deg,var(--lost) 0 3px,transparent 3px 6px)}
+.seg.ded{background:repeating-linear-gradient(135deg,var(--kept) 0 3px,transparent 3px 6px)}
+.mark{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ink);pointer-events:none}
+.empty{color:var(--ink-3);padding:18px 0}
+.note-real{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
+
+.table-wrap{overflow-x:auto;margin:22px 0 6px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:500;color:var(--ink-2);font-size:13px;white-space:normal;vertical-align:bottom;line-height:1.3}
+td.best{font-weight:650;color:var(--kept)}
+td .sub{display:block;font-size:12px;color:var(--ink-3);font-weight:400}
+
+.detail{margin-top:30px}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--rule);margin:12px 0 18px}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 12px;font:inherit;font-weight:500;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:32px}
+.ledger{list-style:none;margin:0;padding:0;font-size:14.5px}
+.ledger li{display:flex;align-items:baseline;gap:8px;padding:5px 0}
+.ledger .lbl{flex:0 1 auto}
+.ledger .dots{flex:1 1 12px;min-width:12px;border-bottom:1px dotted var(--ink-3);transform:translateY(-4px)}
+.ledger .val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger li.muted{color:var(--ink-3);font-size:13.5px}
+.ledger li.real{font-weight:600}
+.ledger li.gap{margin-top:10px}
+.ledger li.total{font-weight:650;font-size:16px;border-top:1.5px solid var(--ink);margin-top:6px;padding-top:10px}
+.ledger li.total .dots{border-bottom-color:transparent}
+.cal{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.cal li:first-child{border-top:0;padding-top:2px}
+.cal time{font-weight:600;font-variant-numeric:tabular-nums;font-size:14px;padding-top:1px}
+.ev-title{font-weight:600;font-size:14.5px}
+.ev-text{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.cal li.tax .ev-title{color:var(--taxr)}
+.cal li.report .ev-title{color:var(--accent)}
+
+.assump{margin-top:30px;border-top:1px solid var(--rule);padding-top:14px}
+.assump summary{cursor:pointer;font-weight:600}
+.assump summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.assump ul{padding-left:18px;color:var(--ink-2);font-size:13.5px;max-width:84ch;margin:10px 0 0}
+.assump li{margin:6px 0}
+
+@media (max-width:1180px){.detail-grid{grid-template-columns:1fr}}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .results{order:1}
+  .inputs{order:2;position:static;max-height:none;overflow:visible;padding-right:0}
+  .jump{display:inline-block}
+}
+@media (max-width:520px){
+  .mode{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .mode span{text-align:center;height:100%;display:flex;align-items:center;justify-content:center;padding:8px 10px;line-height:1.3}
+  .pair{grid-template-columns:1fr}
+  .cal li{grid-template-columns:1fr;gap:2px}
+  .big{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){.seg,.rbar>span,.group>summary::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>Сколько останется на руках</h1>
+    <p class="lede">Одна и та же доходность на Мосбирже и через «Сегрегированный Global» Финама: считаем комиссии, обмен валюты и налоги — и когда какой платёж наступает. Тарифы Финама — на конец сентября 2026 года.</p>
+    <div class="mode" role="radiogroup" aria-label="Режим расчёта">
+      <label><input type="radio" name="mode" data-k="realistic" value="0"><span>Упрощённо, как в примере</span></label>
+      <label><input type="radio" name="mode" data-k="realistic" value="1"><span>С минимальными комиссиями и лотами</span></label>
+    </div>
+    <p class="mode-hint" id="modeHint"></p>
+    <a class="jump" href="#inputs">Изменить параметры</a>
+  </header>
+
+  <div class="layout">
+    <form class="inputs" id="inputs" onsubmit="return false" aria-label="Параметры расчёта">
+      <details class="group" open>
+        <summary>Сумма, срок и рост цены</summary>
+        <div class="field"><label for="f-amount">Сколько вкладываете, ₽</label><input id="f-amount" type="number" inputmode="decimal" min="0" step="1000" data-k="amount"></div>
+        <div class="pair">
+          <div class="field"><label for="f-start">Дата покупки</label><input id="f-start" type="date" data-k="startDate"></div>
+          <div class="field"><label for="f-years">Держите</label>
+            <select id="f-years" data-k="years">
+              <option value="1">1 год</option><option value="2">2 года</option><option value="3">3 года</option><option value="4">4 года</option><option value="5">5 лет</option>
+              <option value="6">6 лет</option><option value="7">7 лет</option><option value="8">8 лет</option><option value="9">9 лет</option><option value="10">10 лет</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="f-growth">Рост цены бумаги, % в год</label><input id="f-growth" type="number" inputmode="decimal" step="0.5" data-k="growth"></div>
+        <p class="hint">В валюте бумаги, одинаковый для всех рынков.</p>
+      </details>
+
+      <details class="group" open>
+        <summary>Дивиденды и реинвестирование</summary>
+        <div class="pair">
+          <div class="field"><label for="f-div">Доходность, % в год</label><input id="f-div" type="number" inputmode="decimal" min="0" step="0.5" data-k="divYield"></div>
+          <div class="field"><label for="f-freq">Выплаты</label>
+            <select id="f-freq" data-k="divFreq"><option value="12">Раз в месяц</option><option value="4">Раз в квартал</option><option value="2">Раз в полгода</option><option value="1">Раз в год</option></select></div>
+        </div>
+        <p class="hint">Доходность — от цены на начало года, делится поровну между выплатами: при ежемесячных — по 1/12.</p>
+        <label class="check"><input type="checkbox" data-k="reinvest"><span>Реинвестировать — докупать бумаги на каждую выплату<span class="hint">Без галочки дивиденды копятся на счёте и выводятся в конце вместе со всем остальным.</span></span></label>
+        <div class="field" id="thrField"><label for="f-thr">Не докупать, пока комиссия больше, % от покупки</label><input id="f-thr" type="number" inputmode="decimal" min="0" step="0.1" data-k="reinvestMaxFeePct"><span class="hint">Мелкие выплаты копятся, пока покупка не станет разумной. Работает в режиме с минимальными комиссиями.</span></div>
+      </details>
+
+      <details class="group" open>
+        <summary>Инфляция</summary>
+        <div class="pair">
+          <div class="field"><label for="f-ir">Рублёвая, % в год</label><input id="f-ir" type="number" inputmode="decimal" step="0.1" data-k="inflRub"></div>
+          <div class="field"><label for="f-iu">Долларовая, % в год</label><input id="f-iu" type="number" inputmode="decimal" step="0.1" data-k="inflUsd"></div>
+        </div>
+        <p class="hint">Итог пересчитывается в цены на дату покупки. По умолчанию — годовая инфляция за август 2026: 6,33% в России и 3,4% в США.</p>
+      </details>
+
+      <details class="group" open>
+        <summary>Курсы валют</summary>
+        <div class="pair">
+          <div class="field"><label for="f-usd">Доллар, ₽</label><input id="f-usd" type="number" inputmode="decimal" min="0" step="0.1" data-k="usdRub"></div>
+          <div class="field"><label for="f-jpy">100 иен, ₽</label><input id="f-jpy" type="number" inputmode="decimal" min="0" step="0.1" data-k="jpyRub100"></div>
+          <div class="field"><label for="f-hkd">Гонконгский доллар, ₽</label><input id="f-hkd" type="number" inputmode="decimal" min="0" step="0.01" data-k="hkdRub"></div>
+          <div class="field"><label for="f-fx">Курс за срок, %</label><input id="f-fx" type="number" inputmode="decimal" step="1" data-k="fxChange"></div>
+        </div>
+        <label class="check"><input type="checkbox" data-k="fxByInflation"><span>Курс меняется на разницу инфляций<span class="hint">Рубль слабеет к доллару примерно настолько, насколько рублёвая инфляция выше долларовой; иена и HK$ — так же. Валютные бумаги тогда дорожают в рублях ещё и за счёт курса.</span></span></label>
+        <p class="hint">В поле «Курс за срок»: плюс — рубль слабеет и валюта дорожает, минус — рубль крепнет. Налог в России считается в рублях, поэтому курс меняет и налог.</p>
+      </details>
+
+      <details class="group" open>
+        <summary>Налоги</summary>
+        <label class="check"><input type="checkbox" data-k="creditForeign"><span>Засчитывать налог, удержанный за рубежом<span class="hint">По ст. 232 НК и словам главы ФНС — засчитывают. Финам по акциям в 2025 году удерживал 13% сверху: снимите галочку, чтобы увидеть этот вариант.</span></span></label>
+        <div class="field"><label for="f-taxmode">Правила НДФЛ</label>
+          <select id="f-taxmode" data-k="taxMode">
+            <option value="current">Действующие: 13%, с инвестдохода свыше 2,4 млн — 15%</option>
+            <option value="proposal">Проект Минфина: с 2027 года вместе с зарплатой, 13–22%</option>
+          </select></div>
+        <div class="field"><label for="f-salary">Зарплата и другой доход с НДФЛ в год, ₽</label><input id="f-salary" type="number" inputmode="decimal" min="0" step="100000" data-k="salary"></div>
+        <p class="hint">Нужна для вычета по ИИС-3 и для проекта Минфина. Ставка считается так, будто других инвестдоходов у вас нет.</p>
+      </details>
+
+      <details class="group">
+        <summary>Счёт «Сегрегированный Global»</summary>
+        <div class="field"><label for="f-tariff">Тариф</label>
+          <select id="f-tariff" data-k="tariff">
+            <option value="strateg">«Стратег» — 0,1% за сделку</option>
+            <option value="day">«Единый дневной» — 0,06%, от $1, $4,5 в месяц</option>
+            <option value="consult">«Единый консультационный» — 0,1%, от $1,5, $4,5 в месяц</option>
+            <option value="custom">Свой</option>
+          </select></div>
+        <div class="pair" id="customTariff">
+          <div class="field"><label for="f-cpct">Комиссия за сделку, %</label><input id="f-cpct" type="number" inputmode="decimal" min="0" step="0.01" data-k="customPct"></div>
+          <div class="field"><label for="f-cmin">Минимум за поручение, $</label><input id="f-cmin" type="number" inputmode="decimal" min="0" step="0.01" data-k="customMinUsd"></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="f-dep">Комиссия за зачисление, %</label><input id="f-dep" type="number" inputmode="decimal" min="0" step="0.05" data-k="depositFeePct"></div>
+          <div class="field"><label for="f-sin">Потери при обмене ₽ на $, %</label><input id="f-sin" type="number" inputmode="decimal" min="0" step="0.1" data-k="spreadIn"></div>
+          <div class="field"><label for="f-sout">Потери при обмене $ на ₽, %</label><input id="f-sout" type="number" inputmode="decimal" min="0" step="0.1" data-k="spreadOut"></div>
+          <div class="field"><label for="f-sx">Потери при обмене $ на иены и HK$, %</label><input id="f-sx" type="number" inputmode="decimal" min="0" step="0.1" data-k="crossSpread"></div>
+        </div>
+        <p class="hint">Финам меняет по курсу кастодиана и спред не публикует — поставьте реальные цифры после первой операции.</p>
+        <div class="field"><label for="f-wd">Как выводите</label>
+          <select id="f-wd" data-k="withdrawMode">
+            <option value="rub">Рублями: 0,25%, минимум 6 200 ₽</option>
+            <option value="usd">Долларами: 0,4%, от $80 до $1 100</option>
+          </select></div>
+      </details>
+
+      <details class="group">
+        <summary>Что покупаете</summary>
+        <div class="mkt">США</div>
+        <div class="pair">
+          <div class="field"><label for="f-ust">Бумага</label><select id="f-ust" data-k="usType"><option value="etf">ETF</option><option value="stock">Акции</option></select></div>
+          <div class="field"><label for="f-usp">Цена одной бумаги, $</label><input id="f-usp" type="number" inputmode="decimal" min="0" step="1" data-k="usPrice"></div>
+        </div>
+        <div class="mkt">Япония</div>
+        <div class="pair">
+          <div class="field"><label for="f-jpt">Бумага</label><select id="f-jpt" data-k="jpType"><option value="stock">Акции</option><option value="etf">ETF</option></select></div>
+          <div class="field"><label for="f-jpp">Цена бумаги, ¥</label><input id="f-jpp" type="number" inputmode="decimal" min="0" step="10" data-k="jpPrice"></div>
+          <div class="field"><label for="f-jpl">Лот, шт.</label><input id="f-jpl" type="number" inputmode="numeric" min="1" step="1" data-k="jpLot"></div>
+        </div>
+        <div class="mkt">Гонконг</div>
+        <div class="field"><label for="f-hkt">Бумага</label><select id="f-hkt" data-k="hkType"><option value="hk">Акции гонконгской компании</option><option value="h">H-акции китайской компании</option><option value="etf">ETF</option></select></div>
+        <div class="pair">
+          <div class="field"><label for="f-hkp">Цена бумаги, HK$</label><input id="f-hkp" type="number" inputmode="decimal" min="0" step="0.1" data-k="hkPrice"></div>
+          <div class="field"><label for="f-hkl">Лот, шт.</label><input id="f-hkl" type="number" inputmode="numeric" min="1" step="1" data-k="hkLot"></div>
+        </div>
+        <div class="mkt">Мосбиржа</div>
+        <div class="pair">
+          <div class="field"><label for="f-rup">Цена бумаги, ₽</label><input id="f-rup" type="number" inputmode="decimal" min="0" step="1" data-k="ruPrice"></div>
+          <div class="field"><label for="f-rul">Лот, шт.</label><input id="f-rul" type="number" inputmode="numeric" min="1" step="1" data-k="ruLot"></div>
+        </div>
+        <p class="hint">Цены и лоты влияют только на режим с минимальными комиссиями.</p>
+      </details>
+
+      <details class="group">
+        <summary>Мосбиржа и ИИС-3</summary>
+        <div class="pair">
+          <div class="field"><label for="f-rub">Комиссия брокера, %</label><input id="f-rub" type="number" inputmode="decimal" min="0" step="0.01" data-k="ruBrokerPct"></div>
+          <div class="field"><label for="f-rum">Минимум за поручение, ₽</label><input id="f-rum" type="number" inputmode="decimal" min="0" step="1" data-k="ruMinOrder"></div>
+          <div class="field"><label for="f-rue">Сбор биржи, %</label><input id="f-rue" type="number" inputmode="decimal" min="0" step="0.01" data-k="ruExchPct"></div>
+        </div>
+        <p class="hint">По умолчанию — «Стратег»: 0,05% (не меньше 50 ₽ за поручение) и 0,03% урегулирования. ИИС-3 открывается в год покупки; минимальный срок — 5 лет для счетов 2024–2026 годов, дальше на год больше каждый год, до 10 лет.</p>
+      </details>
+
+      <details class="group">
+        <summary>Какие варианты сравнивать</summary>
+        <label class="check"><input type="checkbox" data-k="show.ru"><span>Мосбиржа, обычный счёт</span></label>
+        <label class="check"><input type="checkbox" data-k="show.iis"><span>Мосбиржа, ИИС-3</span></label>
+        <label class="check"><input type="checkbox" data-k="show.us"><span>США через Global</span></label>
+        <label class="check"><input type="checkbox" data-k="show.jp"><span>Япония через Global</span></label>
+        <label class="check"><input type="checkbox" data-k="show.hk"><span>Гонконг через Global</span></label>
+      </details>
+
+      <button type="button" class="reset" id="reset">Вернуть значения из примера</button>
+    </form>
+
+    <main class="results" id="results">
+      <div id="warn" class="warn" hidden></div>
+      <section aria-labelledby="h-compare">
+        <h2 id="h-compare">Что осталось от вложенного</h2>
+        <p class="note" id="compareNote"></p>
+        <ul class="legend" aria-label="Обозначения">
+          <li><span class="sw base"></span>Вложенные деньги</li>
+          <li><span class="sw kept"></span>Заработано чистыми</li>
+          <li><span class="sw fees"></span>Комиссии и обмен валют</li>
+          <li><span class="sw taxf"></span>Налог за рубежом</li>
+          <li><span class="sw taxr"></span>НДФЛ</li>
+          <li><span class="sw lost"></span>Недополученный рост</li>
+          <li><span class="sw ded"></span>Вычет ИИС-3</li>
+          <li><span class="sw inv"></span>Сколько вложили</li>
+        </ul>
+        <div class="rows" id="bars"></div>
+        <p class="note-real" id="noteReal" hidden></p>
+      </section>
+      <section aria-labelledby="h-table">
+        <h2 id="h-table" class="visually-hidden">Сводная таблица</h2>
+        <div class="table-wrap"><table id="tbl"></table></div>
+        <p class="note" id="tblNote"></p>
+      </section>
+      <section class="detail" aria-labelledby="h-detail">
+        <h2 id="h-detail">Подробно по варианту</h2>
+        <div class="tabs" role="tablist" aria-label="Варианты" id="tabs"></div>
+        <div id="detail" role="tabpanel"></div>
+      </section>
+      <details class="assump">
+        <summary>Как считается и что упрощено</summary>
+        <ul>
+          <li>Цена растёт равномерно внутри года и с капитализацией между годами. Дивиденды — процент от цены на начало года, поровну на каждую выплату; выплата приходится на середину своего периода. Курс валюты меняется равномерно от текущего до конечного, и по нему же считается налог (как по курсам ЦБ на даты операций).</li>
+          <li>Реальные суммы. В рублях: итог делится на рублёвую инфляцию за весь срок — получаются рубли в ценах на дату покупки. В долларах: итог переводится в доллары по курсу ЦБ в конце срока, делится на долларовую инфляцию и сравнивается с долларами, которые стоили вложенные рубли в день покупки. Вычет ИИС-3 приходит весной следующего года и пересчитывается от этой даты.</li>
+          <li>Реинвестирование в режиме с минимальными комиссиями: бумаги докупаются целыми штуками и лотами, и только если комиссия не больше заданного процента от покупки; иначе деньги ждут на счёте следующей выплаты.</li>
+          <li>Налог у источника: США — 30% (договор с Россией приостановлен с 16.08.2024), Япония — 15,315%, Гонконг — 0%, H-акции китайских компаний — 10%. Налог в России — только разница сверх зачтённого иностранного, если зачёт включён.</li>
+          <li>Налог при продаже платится только в России: с прибыли в рублях, включая курсовую разницу. Льгота за 3 года владения работает только для российских бумаг на обычном счёте (лимит упрощён). Убыток не уменьшает налог с дивидендов.</li>
+          <li>На «Сегрегированном Global» Финам — налоговый агент, кроме операций с валютой и дивидендов по ETF. Налог он удерживает только из денег на других ваших счетах в Финаме, иначе платите по уведомлению ФНС.</li>
+          <li>Комиссии за зачисление, вывод, обмен и обслуживание счёта в расходы для НДФЛ не включены. Налог с курсовой разницы по валюте, лежащей на счёте, не считается.</li>
+          <li>Минимальная комиссия «Стратега» на Global на сайте Финама указана по-разному (от нуля до $1); здесь — ноль. Задайте свой тариф, если у вас иначе. Обслуживание на «Едином дневном» и «Едином консультационном» — $4,5 в месяц минус брокерские комиссии этого месяца.</li>
+          <li>ИИС-3: вычет на взнос — с суммы до 400 тыс. ₽ в год по ставке вашего НДФЛ с зарплаты; прибыль при закрытии после минимального срока освобождается в пределах 30 млн ₽; дивиденды облагаются всегда.</li>
+          <li>Это модель для понимания, а не налоговая консультация. Перед сделками сверьтесь с регламентом Финама.</li>
+        </ul>
+      </details>
+    </main>
+  </div>
+</div>
+<script>
+// ===================== Расчётный движок =====================
+const IIS_MIN_TERM = y => (y <= 2026 ? 5 : Math.min(10, 5 + (y - 2026)));
+const TARIFFS = {
+  strateg: { name: "«Стратег»", pct: 0.1, minUsd: 0, monthlyUsd: 0 },
+  day: { name: "«Единый дневной»", pct: 0.06, minUsd: 1, monthlyUsd: 4.5 },
+  consult: { name: "«Единый консультационный»", pct: 0.1, minUsd: 1.5, monthlyUsd: 4.5 },
+  custom: { name: "свой тариф", pct: 0.1, minUsd: 0, monthlyUsd: 0 },
+};
+const MKT = {
+  ru: { cur: "RUB", minOrder: 0, name: "Мосбиржа" },
+  us: { cur: "USD", minOrder: 0, name: "США", wht: () => 0.3 },
+  jp: { cur: "JPY", minOrder: 30000, name: "Япония", wht: () => 0.15315 },
+  hk: { cur: "HKD", minOrder: 8000, name: "Гонконг", wht: p => (p.hkType === "h" ? 0.1 : 0) },
+};
+const MAIN_SCALE = [[2.4e6, 0.13], [5e6, 0.15], [20e6, 0.18], [50e6, 0.2], [Infinity, 0.22]];
+
+function tariffOf(p) {
+  const t = TARIFFS[p.tariff] || TARIFFS.strateg;
+  if (p.tariff === "custom") return { ...t, pct: +p.customPct || 0, minUsd: +p.customMinUsd || 0 };
+  return t;
+}
+function taxMain(x) {
+  let t = 0, prev = 0;
+  for (const [lim, r] of MAIN_SCALE) { if (x > prev) t += (Math.min(x, lim) - prev) * r; prev = lim; }
+  return t;
+}
+function taxCurrent(base) {
+  if (base <= 0) return 0;
+  return 0.13 * Math.min(base, 2.4e6) + 0.15 * Math.max(0, base - 2.4e6);
+}
+function investTax(base, year, p) {
+  if (base <= 0) return 0;
+  if (p.taxMode === "proposal" && year >= 2027) {
+    const s = Math.max(0, +p.salary || 0);
+    return taxMain(s + base) - taxMain(s);
+  }
+  return taxCurrent(base);
+}
+function isEtf(mk, p) {
+  return (mk === "us" && p.usType === "etf") || (mk === "jp" && p.jpType === "etf") || (mk === "hk" && p.hkType === "etf");
+}
+function pctRate(mk, side, p) {
+  if (mk === "ru") return (+p.ruBrokerPct + +p.ruExchPct) / 100;
+  const t = tariffOf(p);
+  let r = t.pct / 100;
+  if (mk === "us" && side === "sell") r += 0.0000278;
+  if (mk === "jp") r += 0.0003;
+  if (mk === "hk") r += 0.0004 + 0.0000565 + 0.000027 + 0.0000015 + (p.hkType !== "etf" ? 0.00101 : 0);
+  return r;
+}
+function tradeFees(mk, value, shares, side, p, usdPerLC) {
+  const real = !!p.realistic;
+  let broker = 0, exch = 0;
+  if (value <= 0) return { broker: 0, exch: 0, total: 0 };
+  if (mk === "ru") {
+    broker = (value * p.ruBrokerPct) / 100;
+    if (real) broker = Math.max(broker, +p.ruMinOrder || 0);
+    exch = (value * p.ruExchPct) / 100;
+  } else {
+    const t = tariffOf(p);
+    broker = (value * t.pct) / 100;
+    if (real && t.minUsd > 0) broker = Math.max(broker, t.minUsd / usdPerLC);
+    if (mk === "us") {
+      if (real) exch += Math.max(0.0005 * shares, 0.14) + Math.max(0.000175 * shares, 0.01);
+      if (side === "sell") exch += real ? Math.max(value * 0.0000278, 0.01) : value * 0.0000278;
+    } else if (mk === "jp") {
+      exch = value * 0.0003;
+      if (real) exch = Math.max(exch, 1500);
+    } else if (mk === "hk") {
+      exch = value * (0.0004 + 0.0000565 + 0.000027 + 0.0000015 + (p.hkType !== "etf" ? 0.00101 : 0));
+    }
+  }
+  return { broker, exch, total: broker + exch };
+}
+const NOFEE = { broker: 0, exch: 0, total: 0 };
+function buyMax(mk, cash, price, lot, p, usdPerLC, zero, minOrder) {
+  if (!(cash > 1e-9) || !(price > 0)) return { units: 0, value: 0, fees: NOFEE, short: true };
+  if (zero) return { units: cash / price, value: cash, fees: NOFEE };
+  const r = pctRate(mk, "buy", p);
+  if (!p.realistic) {
+    const value = cash / (1 + r);
+    const units = value / price;
+    return { units, value, fees: tradeFees(mk, value, units, "buy", p, usdPerLC) };
+  }
+  let n = Math.floor(cash / (price * lot * (1 + r)) + 1e-9);
+  while (n > 0) {
+    const v = n * lot * price;
+    const f = tradeFees(mk, v, n * lot, "buy", p, usdPerLC);
+    if (v + f.total <= cash + 1e-9) break;
+    n--;
+  }
+  if (n <= 0) return { units: 0, value: 0, fees: NOFEE, short: true };
+  const v = n * lot * price;
+  if (v < minOrder) return { units: 0, value: 0, fees: NOFEE, belowMin: true };
+  return { units: n * lot, value: v, fees: tradeFees(mk, v, n * lot, "buy", p, usdPerLC) };
+}
+
+// ---------- даты и форматирование ----------
+function parseISO(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+  if (!m) return new Date(Date.UTC(2026, 9, 1));
+  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+}
+function addMonths(d, n) {
+  const r = new Date(d.getTime());
+  const day = r.getUTCDate();
+  r.setUTCDate(1);
+  r.setUTCMonth(r.getUTCMonth() + n);
+  const last = new Date(Date.UTC(r.getUTCFullYear(), r.getUTCMonth() + 1, 0)).getUTCDate();
+  r.setUTCDate(Math.min(day, last));
+  return r;
+}
+function ymd(y, m, d) { return new Date(Date.UTC(y, m - 1, d)); }
+function dateAt(start, t) {
+  const m = t * 12;
+  const mi = Math.floor(m + 1e-9);
+  const frac = m - mi;
+  const d0 = addMonths(start, mi);
+  if (frac < 1e-6) return d0;
+  const dim = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 0)).getUTCDate();
+  return new Date(d0.getTime() + Math.floor(frac * dim) * 86400000);
+}
+function fmtDate(d) {
+  const dd = String(d.getUTCDate()).padStart(2, "0"), mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+  return `${dd}.${mm}.${d.getUTCFullYear()}`;
+}
+const nf = (min, max) => new Intl.NumberFormat("ru-RU", { minimumFractionDigits: min, maximumFractionDigits: max });
+const NF0 = nf(0, 0), NF1 = nf(1, 1), NF2 = nf(2, 2), NF4 = nf(0, 4);
+function fmtRub(x, round = false) {
+  if (!isFinite(x)) return "—";
+  const a = Math.abs(x);
+  const s = a >= 100000 || (round && Math.abs(x - Math.round(x)) < 0.005) ? NF0.format(Math.round(x)) : NF1.format(x);
+  return s.replace(/^-/, "−") + "\u00a0₽";
+}
+function fmtCur(x, cur) {
+  if (cur === "RUB") return fmtRub(x);
+  if (!isFinite(x)) return "—";
+  const s = (cur === "JPY" || Math.abs(x) >= 10000 ? NF0 : NF2).format(x).replace(/^-/, "−");
+  return cur === "USD" ? s + "\u00a0$" : cur === "JPY" ? s + "\u00a0¥" : s + "\u00a0HKD";
+}
+function fmtPct(x, digits = 1) {
+  if (!isFinite(x)) return "—";
+  return (digits === 1 ? NF1 : NF2).format(x * 100).replace(/^-/, "−") + "%";
+}
+const NF3 = nf(0, 3);
+function fmtRate(x) { return NF3.format(x * 100) + "%"; }
+function pluralRu(n, f) { n = Math.abs(Math.round(n)) % 100; const n1 = n % 10; if (n > 10 && n < 20) return f[2]; if (n1 > 1 && n1 < 5) return f[1]; if (n1 === 1) return f[0]; return f[2]; }
+function fmtUnits(u, realistic) {
+  return realistic ? NF0.format(u) + "\u00a0шт." : "≈\u00a0" + NF4.format(u) + "\u00a0шт.";
+}
+
+// ---------- симуляция одного сценария ----------
+function simulate(kind, p, zero = false) {
+  const mk = kind === "ru" || kind === "iis" ? "ru" : kind;
+  const isRU = mk === "ru";
+  const S0 = Math.max(0, +p.amount || 0);
+  const T = Math.max(1, Math.round(+p.years || 1));
+  const g = Math.max(-0.9, (+p.growth || 0) / 100), d = Math.max(0, +p.divYield || 0) / 100, k = Math.max(1, +p.divFreq || 1);
+  const D = Math.max(-0.9, (+p.fxChange || 0) / 100);
+  const start = parseISO(p.startDate);
+  const y0 = start.getUTCFullYear();
+  const saleDate = addMonths(start, T * 12);
+  const ySale = saleDate.getUTCFullYear();
+  const rubUSD0 = Math.max(0.0001, +p.usdRub || 1);
+  const rubLC0 = mk === "us" ? rubUSD0 : mk === "jp" ? Math.max(0.0001, +p.jpyRub100 || 1) / 100 : mk === "hk" ? Math.max(0.0001, +p.hkdRub || 1) : 1;
+  const fxLC = t => (isRU ? 1 : rubLC0 * (1 + (D * t) / T));
+  const fxUSD = t => rubUSD0 * (1 + (D * t) / T);
+  const usdPerLC = isRU ? 1 : rubLC0 / rubUSD0;
+  const P0 = Math.max(0.0001, +(isRU ? p.ruPrice : mk === "us" ? p.usPrice : mk === "jp" ? p.jpPrice : p.hkPrice) || 1);
+  const lot = Math.max(1, Math.round(+(isRU ? p.ruLot : mk === "us" ? 1 : mk === "jp" ? p.jpLot : p.hkLot) || 1));
+  const real = !!p.realistic && !zero;
+  const minOrder = real ? MKT[mk].minOrder || 0 : 0;
+  const cur = MKT[mk].cur;
+  const etf = !isRU && isEtf(mk, p);
+  const price = t => { const n = Math.floor(t + 1e-9); return P0 * Math.pow(1 + g, n) * (1 + g * (t - n)); };
+
+  const res = {
+    kind, mk, cur, etf, S0, T, y0, ySale, start, saleDate,
+    fees: { deposit: 0, fx: 0, trade: 0, maint: 0, withdraw: 0 },
+    taxForeign: 0, ruDiv: 0, ruGain: 0, divGrossRub: 0, deduction: 0, deductionPotential: 0,
+    lots: [], years: {}, warnings: [], log: [], skipShort: 0, skipCostly: 0, divCount: 0,
+  };
+  const Y = y => (res.years[y] = res.years[y] || { div: 0, wht: 0, withheld: 0, gain: 0 });
+  const unitsTotal = () => res.lots.reduce((s, L) => s + L.units, 0);
+  let cash = 0;
+
+  // 1. Завод денег
+  if (isRU) cash = S0;
+  else {
+    const fee = zero ? 0 : (S0 * (+p.depositFeePct || 0)) / 100;
+    const rub = S0 - fee;
+    const sIn = zero ? 0 : (+p.spreadIn || 0) / 100;
+    const usd = (rub / rubUSD0) * (1 - sIn);
+    res.fees.deposit += fee;
+    res.fees.fx += rub * sIn;
+    res.fxIn = rub * sIn;
+    if (mk === "us") cash = usd;
+    else {
+      const sx = zero ? 0 : (+p.crossSpread || 0) / 100;
+      res.fees.fx += usd * rubUSD0 * sx;
+      res.fxIn += usd * rubUSD0 * sx;
+      cash = (usd / usdPerLC) * (1 - sx);
+    }
+  }
+  const commByMonth = {};
+  const maxFee = Math.max(0, +p.reinvestMaxFeePct >= 0 ? +p.reinvestMaxFeePct : 1) / 100;
+  const doBuy = (t, reinv = false) => {
+    let b = buyMax(mk, cash, price(t), lot, p, usdPerLC, zero, minOrder);
+    if (reinv && real && b.units > 0 && b.fees.total > b.value * maxFee + 1e-12) b = { units: 0, value: 0, fees: NOFEE, costly: true };
+    if (b.units > 0) {
+      cash -= b.value + b.fees.total;
+      res.fees.trade += b.fees.total * fxLC(t);
+      const m = Math.floor(t * 12 + 1e-9);
+      commByMonth[m] = (commByMonth[m] || 0) + b.fees.broker * usdPerLC;
+      res.lots.push({ units: b.units, costRub: (b.value + b.fees.total) * fxLC(t), t });
+    }
+    return b;
+  };
+
+  // 2. Покупка
+  const b0 = doBuy(0);
+  res.firstBuy = b0;
+  if (b0.units <= 0 && !zero) {
+    const lotVal = price(0) * lot;
+    const f = tradeFees(mk, lotVal, lot, "buy", p, usdPerLC);
+    let needLC = Math.max(lotVal + f.total, minOrder > lotVal ? minOrder * (1 + pctRate(mk, "buy", p)) : 0);
+    let needRub = needLC * rubLC0;
+    if (!isRU) {
+      needRub /= (1 - (+p.depositFeePct || 0) / 100) * (1 - (+p.spreadIn || 0) / 100) * (mk === "us" ? 1 : 1 - (+p.crossSpread || 0) / 100);
+    }
+    res.warnings.push({ lvl: "error", t: b0.belowMin
+      ? `Покупка не состоялась: минимальная сделка — ${fmtCur(minOrder, cur)}. Нужно завести примерно от ${fmtRub(Math.ceil(needRub / 100) * 100, true)}.`
+      : `Суммы не хватает даже на ${lot > 1 ? "один лот (" + lot + " шт.)" : "одну бумагу"} с комиссией: нужно примерно ${fmtRub(Math.ceil(needRub / 100) * 100, true)}.` });
+  }
+  res.log.push({ t: 0, date: start, type: "buy", b: b0 });
+
+  // 3. Дивиденды и обслуживание счёта
+  const M = T * 12;
+  const tar = tariffOf(p);
+  const monthly = !isRU && real ? tar.monthlyUsd : 0;
+  const divTimes = [];
+  if (d > 0) for (let j = 1; j <= Math.round(k * T); j++) divTimes.push((j - 0.5) / k);
+  let di = 0;
+  const payDividend = t => {
+    const units = unitsTotal();
+    if (units <= 0) return;
+    res.divCount++;
+    const yi = Math.floor(t + 1e-9);
+    const gross = units * (d / k) * P0 * Math.pow(1 + g, yi);
+    const date = dateAt(start, t);
+    const yr = date.getUTCFullYear();
+    const rate = fxLC(t);
+    const rec = Y(yr);
+    rec.div += gross * rate;
+    res.divGrossRub += gross * rate;
+    let wht = 0, withheld = 0;
+    if (isRU) { withheld = zero ? 0 : 0.13 * gross; rec.withheld += withheld * rate; }
+    else { wht = zero ? 0 : gross * MKT[mk].wht(p); rec.wht += wht * rate; res.taxForeign += wht * rate; }
+    const net = gross - wht - withheld;
+    cash += net;
+    let b = null;
+    if (p.reinvest) {
+      b = doBuy(t, true);
+      if (b.units <= 0) { if (b.costly) res.skipCostly++; else res.skipShort++; }
+    }
+    res.log.push({ t, date, type: "div", gross, grossRub: gross * rate, wht, whtRub: wht * rate, withheld, withheldRub: withheld * rate, net, b, yr });
+  };
+  for (let m = 0; m < M; m++) {
+    while (di < divTimes.length && Math.floor(divTimes[di] * 12 + 1e-9) <= m) payDividend(divTimes[di++]);
+    if (monthly > 0) {
+      const feeUSD = Math.max(0, monthly - (commByMonth[m] || 0));
+      if (feeUSD > 0) { cash -= feeUSD / usdPerLC; res.fees.maint += feeUSD * fxUSD((m + 0.5) / 12); }
+    }
+  }
+  while (di < divTimes.length) payDividend(divTimes[di++]);
+  const vypl = n => `${n} ${pluralRu(n, ["выплату", "выплаты", "выплат"])} из ${res.divCount}`;
+  if (res.skipShort > 0 && real) res.warnings.push({ lvl: "info", t: `${vypl(res.skipShort)} не удалось реинвестировать: на ${lot > 1 ? "лот" : "бумагу"}${minOrder > 0 ? " или минимальную сделку" : ""} не хватало — деньги ждали на счёте.` });
+  if (res.skipCostly > 0 && real) res.warnings.push({ lvl: "info", t: `${vypl(res.skipCostly)} пришлось копить: комиссия за покупку на такую сумму была бы больше ${fmtRate(maxFee)}.` });
+
+  // 4. Продажа
+  const units = unitsTotal();
+  const pS = price(T);
+  const value = units * pS;
+  const sf = zero || units <= 0 ? NOFEE : tradeFees(mk, value, units, "sell", p, usdPerLC);
+  cash += value - sf.total;
+  res.fees.trade += sf.total * fxLC(T);
+  const rS = fxLC(T);
+  let gainNon = 0, ldvExempt = 0, grossGain = 0;
+  for (const L of res.lots) {
+    const share = units > 0 ? L.units / units : 0;
+    const proceedsRub = (L.units * pS - sf.total * share) * rS;
+    L.gain = proceedsRub - L.costRub;
+    grossGain += L.gain;
+    const held = T - L.t;
+    if (kind === "ru" && !zero && held >= 3 - 1e-9 && L.gain > 0) {
+      const ex = Math.min(L.gain, 3e6 * Math.floor(held + 1e-9));
+      ldvExempt += ex;
+      gainNon += L.gain - ex;
+    } else gainNon += L.gain;
+  }
+  let taxable = Math.max(0, gainNon);
+  res.grossGain = grossGain;
+  res.ldvExempt = ldvExempt;
+  if (kind === "iis") {
+    res.minTerm = IIS_MIN_TERM(y0);
+    res.iisKept = T >= res.minTerm;
+    res.iisExempt = 0;
+    if (res.iisKept) { res.iisExempt = Math.min(taxable, 30e6); taxable -= res.iisExempt; }
+  }
+  Y(ySale).gain += taxable;
+  res.taxableGain = taxable;
+  res.log.push({ t: T, date: saleDate, type: "sell", units, value, fees: sf });
+
+  // 5. Обмен и вывод
+  let received;
+  if (isRU) received = cash;
+  else {
+    let usd;
+    if (mk === "us") usd = cash;
+    else {
+      const sx = zero ? 0 : (+p.crossSpread || 0) / 100;
+      const usd0 = cash * usdPerLC;
+      res.fees.fx += usd0 * fxUSD(T) * sx;
+      res.fxOut = usd0 * fxUSD(T) * sx;
+      usd = usd0 * (1 - sx);
+    }
+    res.fxOut = res.fxOut || 0;
+    const sOut = zero ? 0 : (+p.spreadOut || 0) / 100;
+    if (p.withdrawMode === "usd") {
+      let f = zero ? 0 : usd * 0.004;
+      if (real) f = Math.min(Math.max(f, 80), 1100);
+      if (f >= usd && usd > 0 && !zero) { res.warnings.push({ lvl: "error", t: `Минимальная комиссия за вывод долларов ($80) больше суммы на счёте — выводить нечего.` }); f = usd; }
+      res.fees.withdraw += f * fxUSD(T);
+      const usd2 = usd - f;
+      res.fees.fx += usd2 * fxUSD(T) * sOut;
+      res.fxOut += usd2 * fxUSD(T) * sOut;
+      received = usd2 * fxUSD(T) * (1 - sOut);
+    } else {
+      const rub = usd * fxUSD(T) * (1 - sOut);
+      res.fees.fx += usd * fxUSD(T) * sOut;
+      res.fxOut += usd * fxUSD(T) * sOut;
+      let f = zero ? 0 : rub * 0.0025;
+      if (real) f = Math.max(f, 6200);
+      if (f >= rub && rub > 0 && !zero) { res.warnings.push({ lvl: "error", t: `Минимальная комиссия за вывод рублей 6 200 ₽ больше суммы на счёте — выводить нечего.` }); f = rub; }
+      else if (real && f === 6200 && rub > 0) res.warnings.push({ lvl: "info", t: `Вывод рублей стоит минимум 6 200 ₽ — это ${fmtPct(6200 / rub)} выводимой суммы. Минимум перестаёт действовать от ~2,5 млн ₽.` });
+      res.fees.withdraw += f;
+      received = rub - f;
+    }
+  }
+  res.received = received;
+
+  // 6. Российский НДФЛ по годам
+  let withheldTotal = 0;
+  for (const yrKey of Object.keys(res.years).sort()) {
+    const r = res.years[yrKey];
+    const base = r.div + r.gain;
+    const tot = zero ? 0 : investTax(base, +yrKey, p);
+    const divPart = base > 0 ? (tot * r.div) / base : 0;
+    r.divTaxGross = divPart;
+    r.credit = !isRU && p.creditForeign ? Math.min(divPart, r.wht) : 0;
+    r.divTax = divPart - r.credit;
+    r.gainTax = tot - divPart;
+    res.ruDiv += r.divTax;
+    res.ruGain += r.gainTax;
+    withheldTotal += r.withheld;
+  }
+  res.withheldTotal = withheldTotal;
+  if (isRU) { res.extraAtEnd = res.ruDiv + res.ruGain - withheldTotal; res.final = received - res.extraAtEnd; }
+  else res.final = received - res.ruDiv - res.ruGain;
+
+  // 7. Вычет ИИС-3
+  if (kind === "iis" && !zero) {
+    const ded = Math.min(S0, 400000);
+    const s = Math.max(0, +p.salary || 0);
+    res.deductionPotential = s > 0 ? taxMain(s) - taxMain(Math.max(0, s - ded)) : 0;
+    res.deduction = res.iisKept ? res.deductionPotential : 0;
+  }
+  res.feesTotal = Object.values(res.fees).reduce((a, b) => a + b, 0);
+  res.taxRu = res.ruDiv + res.ruGain;
+  res.cashLeft = cash;
+  return res;
+}
+
+// Изменение курса за срок: вручную или по разнице инфляций (паритет покупательной способности)
+function effectiveFx(p) {
+  if (!p.fxByInflation) return +p.fxChange || 0;
+  const T = Math.max(1, Math.round(+p.years || 1));
+  const iR = Math.max(-0.5, (+p.inflRub || 0) / 100), iU = Math.max(-0.5, (+p.inflUsd || 0) / 100);
+  return (Math.pow((1 + iR) / (1 + iU), T) - 1) * 100;
+}
+function runAll(p0) {
+  const p = { ...p0, fxChange: effectiveFx(p0) };
+  const kinds = ["ru", "iis", "us", "jp", "hk"];
+  const out = {};
+  const iR = Math.max(-0.5, (+p.inflRub || 0) / 100), iU = Math.max(-0.5, (+p.inflUsd || 0) / 100);
+  const D = Math.max(-0.9, (+p.fxChange || 0) / 100);
+  const YEAR = 365.25 * 86400000;
+  for (const kd of kinds) {
+    const r = simulate(kd, p, false);
+    const ideal = simulate(kd, p, true);
+    r.ideal = ideal.final;
+    r.withDed = r.final + r.deduction;
+    r.retTotal = r.S0 > 0 ? r.withDed / r.S0 - 1 : 0;
+    r.cagr = r.S0 > 0 && r.withDed > 0 ? Math.pow(r.withDed / r.S0, 1 / r.T) - 1 : -1;
+    r.lost = r.ideal - r.final - r.feesTotal - r.taxForeign - r.taxRu;
+    // Реальные суммы: в ценах на дату покупки. Вычет ИИС-3 приходит раньше — примерно 1 апреля следующего года.
+    const T = r.T;
+    const fxU = t => Math.max(0.0001, +p.usdRub || 1) * (1 + (D * t) / T);
+    const tDed = r.deduction > 0 ? Math.min(T, Math.max(0, (ymd(r.y0 + 1, 4, 1) - r.start) / YEAR)) : 0;
+    r.inflRub = iR; r.inflUsd = iU; r.tDed = tDed;
+    r.realRub = r.final / Math.pow(1 + iR, T) + r.deduction / Math.pow(1 + iR, tDed);
+    r.initUsd = r.S0 / fxU(0);
+    r.nomUsd = r.final / fxU(T) + r.deduction / fxU(tDed);
+    r.realUsd = r.final / fxU(T) / Math.pow(1 + iU, T) + r.deduction / fxU(tDed) / Math.pow(1 + iU, tDed);
+    r.realUsdInRub0 = r.realUsd * fxU(0);
+    r.realRubRet = r.S0 > 0 ? r.realRub / r.S0 - 1 : 0;
+    r.realUsdRet = r.initUsd > 0 ? r.realUsd / r.initUsd - 1 : 0;
+    r.realRubCagr = r.S0 > 0 && r.realRub > 0 ? Math.pow(r.realRub / r.S0, 1 / T) - 1 : -1;
+    r.realUsdCagr = r.initUsd > 0 && r.realUsd > 0 ? Math.pow(r.realUsd / r.initUsd, 1 / T) - 1 : -1;
+    out[kd] = r;
+  }
+  return out;
+}
+
+const DEFAULTS = {
+  amount: 1000, startDate: "2026-10-01", years: 1,
+  growth: 10, divYield: 4, divFreq: 1, reinvest: true, reinvestMaxFeePct: 1,
+  inflRub: 6.3, inflUsd: 3.4, fxByInflation: false,
+  usdRub: 84, jpyRub100: 47.6, hkdRub: 10.77, fxChange: 0,
+  realistic: false,
+  tariff: "strateg", customPct: 0.1, customMinUsd: 0,
+  depositFeePct: 0.3, spreadIn: 1, spreadOut: 1, crossSpread: 0.5, withdrawMode: "rub",
+  usType: "etf", usPrice: 600,
+  jpType: "stock", jpPrice: 3000, jpLot: 100,
+  hkType: "hk", hkPrice: 50, hkLot: 100,
+  ruPrice: 100, ruLot: 1, ruBrokerPct: 0.05, ruMinOrder: 50, ruExchPct: 0.03,
+  creditForeign: true, taxMode: "current", salary: 1200000,
+  show: { ru: true, iis: true, us: true, jp: true, hk: true },
+};
+
+// ===================== Интерфейс =====================
+(function () {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const LS_KEY = "mosbirzha-vs-global-v1";
+  const KINDS = ["ru", "iis", "us", "jp", "hk"];
+  const NAMES = { ru: "Мосбиржа, обычный счёт", iis: "Мосбиржа, ИИС-3", us: "США через Global", jp: "Япония через Global", hk: "Гонконг через Global" };
+  const SHORT = { ru: "Мосбиржа", iis: "ИИС-3", us: "США", jp: "Япония", hk: "Гонконг" };
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function plural(n, f) { n = Math.abs(Math.round(n)) % 100; const n1 = n % 10; if (n > 10 && n < 20) return f[2]; if (n1 > 1 && n1 < 5) return f[1]; if (n1 === 1) return f[0]; return f[2]; }
+  const yearsTxt = n => `${n}\u00a0${plural(n, ["год", "года", "лет"])}`;
+  const signPct = x => (x > 0.00005 ? "+" : "") + fmtPct(x);
+  const neg = x => (x > 0.005 ? "−" + fmtRub(x) : "0\u00a0₽");
+  const iso = d => d.toISOString().slice(0, 10);
+  const num1 = x => (Math.round(x * 10) / 10).toLocaleString("ru-RU", { maximumFractionDigits: 1 });
+  const usd = x => fmtCur(x, "USD");
+  const dm = d => fmtDate(d).slice(0, 5);
+  const realTxt = (tot, cagr, T) => `реально ${signPct(tot)} за ${yearsTxt(T)}${T > 1 ? `, ${signPct(cagr)} в год` : ""}`;
+
+  function load() {
+    const base = clone(DEFAULTS);
+    base.ui = { tab: "us" };
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { s = null; }
+    if (s && typeof s === "object") {
+      for (const k of Object.keys(DEFAULTS)) {
+        if (!(k in s)) continue;
+        if (k === "show") base.show = { ...base.show, ...(s.show || {}) };
+        else if (typeof s[k] === typeof DEFAULTS[k]) base[k] = s[k];
+      }
+      if (s.ui && typeof s.ui.tab === "string") base.ui.tab = s.ui.tab;
+    }
+    return base;
+  }
+  function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch (e) { /* хранилище недоступно — ничего страшного */ } }
+
+  let P = load();
+  let R = null;
+
+  function parseVal(k, v) {
+    if (k === "realistic") return v === "1";
+    if (k === "years" || k === "divFreq") return +v;
+    return v;
+  }
+  function read(el) {
+    const k = el.dataset.k;
+    if (k.startsWith("show.")) { P.show[k.slice(5)] = el.checked; return; }
+    if (el.type === "checkbox") { P[k] = el.checked; return; }
+    if (el.type === "radio") { if (el.checked) P[k] = parseVal(k, el.value); return; }
+    if (el.type === "number") { const v = parseFloat(String(el.value).replace(",", ".")); if (isFinite(v)) P[k] = v; return; }
+    P[k] = parseVal(k, el.value);
+  }
+  function fill() {
+    $$("[data-k]").forEach(el => {
+      const k = el.dataset.k;
+      if (k.startsWith("show.")) { el.checked = !!P.show[k.slice(5)]; return; }
+      if (el.type === "checkbox") el.checked = !!P[k];
+      else if (el.type === "radio") el.checked = (P[k] ? "1" : "0") === el.value;
+      else el.value = P[k];
+    });
+  }
+
+  function subLabel(r) {
+    if (r.kind === "ru") return r.ldvExempt > 0.005 ? "сработала льгота за 3 года владения" : "налоги удерживает брокер, декларация не нужна";
+    if (r.kind === "iis") {
+      const base = r.iisKept ? `держите ${yearsTxt(r.T)} — льготы работают` : `закрыт раньше ${yearsTxt(r.minTerm)} — льгот нет`;
+      return r.deduction > 0.005 ? `${base}, вкл. вычет ${fmtRub(r.deduction, true)}` : base;
+    }
+    if (r.kind === "us") return P.usType === "etf" ? "ETF" : "акции";
+    if (r.kind === "jp") return P.jpType === "etf" ? "ETF" : "акции";
+    return P.hkType === "etf" ? "ETF" : P.hkType === "h" ? "H-акции китайской компании" : "акции гонконгской компании";
+  }
+
+  function renderHead() {
+    $("#modeHint").textContent = P.realistic
+      ? "Учтены минимальные комиссии (вывод рублей — от 6 200 ₽, клиринг в Токио — от ¥1 500 за заявку), целые бумаги и лоты. То, на что не хватило бумаги, лежит на счёте без роста."
+      : "Комиссии — только в процентах, бумаги дробятся. Так видно, как устроены налоги, но на небольших суммах реальность хуже — смотрите второй режим.";
+    const r = R.ru;
+    const fx = Math.round(effectiveFx(P) * 10) / 10;
+    const fxEl = $("#f-fx");
+    if (P.fxByInflation) { fxEl.disabled = true; fxEl.value = String(fx); }
+    else { fxEl.disabled = false; if (document.activeElement !== fxEl) fxEl.value = P.fxChange; }
+    const fxTxt = fx === 0 ? "курс рубля не меняется" : (fx > 0 ? `рубль слабеет на ${num1(fx)}%` : `рубль крепнет на ${num1(-fx)}%`) + (P.fxByInflation ? " по разнице инфляций" : "");
+    $("#compareNote").textContent = `Вложено ${fmtRub(+P.amount || 0, true)} на ${yearsTxt(r.T)}: покупка ${fmtDate(r.start)}, продажа ${fmtDate(r.saleDate)}, ${fxTxt}. Инфляция — ${num1(+P.inflRub || 0)}% в рублях и ${num1(+P.inflUsd || 0)}% в долларах в год.`;
+    $("#customTariff").hidden = P.tariff !== "custom";
+    $("#thrField").hidden = !(P.realistic && P.reinvest);
+  }
+
+  function renderWarnings() {
+    const items = [];
+    for (const k of KINDS) if (P.show[k]) for (const w of R[k].warnings) if (w.lvl === "error") items.push(`<li><b>${esc(NAMES[k])}:</b> ${esc(w.t)}</li>`);
+    const box = $("#warn");
+    if (!items.length) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = `<p>Что мешает на этих условиях</p><ul>${items.join("")}</ul>`;
+  }
+
+  function renderBars() {
+    const shown = KINDS.filter(k => P.show[k]);
+    const el = $("#bars");
+    const nr = $("#noteReal");
+    if (!shown.length) {
+      el.innerHTML = '<p class="empty">Отметьте хотя бы один вариант в блоке «Какие варианты сравнивать».</p>';
+      nr.hidden = true;
+      return;
+    }
+    const S0 = +P.amount || 0;
+    let maxV = S0;
+    for (const k of shown) {
+      const r = R[k];
+      const tot = Math.max(0, r.final) + r.feesTotal + r.taxForeign + r.taxRu + Math.max(0, r.lost) + r.deduction;
+      maxV = Math.max(maxV, tot, r.ideal + r.deduction, r.realRub, r.realUsdInRub0);
+    }
+    const pc = v => ((Math.max(0, v) / maxV) * 100).toFixed(3);
+    const d0 = fmtDate(R.ru.start);
+    if (!(maxV > 0)) maxV = 1;
+    el.innerHTML = shown.map(k => {
+      const r = R[k];
+      const kept = Math.max(0, r.final);
+      const segs = [
+        ["base", Math.min(kept, S0), "Вложенные деньги"],
+        ["kept", Math.max(0, kept - S0), "Заработано чистыми"],
+        ["fees", r.feesTotal, "Комиссии и обмен валют"],
+        ["taxf", r.taxForeign, "Налог за рубежом"],
+        ["taxr", r.taxRu, "НДФЛ"],
+        ["lost", Math.max(0, r.lost), "Недополученный рост"],
+        ["ded", r.deduction, "Вычет ИИС-3"],
+      ].filter(s => s[1] > 0.0001);
+      const segHtml = segs.map(([c, v, t]) => `<span class="seg ${c}" style="width:${((v / maxV) * 100).toFixed(3)}%" title="${esc(t)}: ${esc(fmtRub(v))}"></span>`).join("");
+      const aria = `${NAMES[k]}: на руках ${fmtRub(r.withDed)}, комиссии и обмен ${fmtRub(r.feesTotal)}, налог за рубежом ${fmtRub(r.taxForeign)}, НДФЛ ${fmtRub(r.taxRu)}`;
+      const ret = `${signPct(r.retTotal)} за ${yearsTxt(r.T)}${r.T > 1 ? `, ${signPct(r.cagr)} годовых` : ""}`;
+      return `<div class="row">
+        <div class="row-head">
+          <div><div class="row-name">${esc(NAMES[k])}</div><div class="row-sub">${esc(subLabel(r))}</div></div>
+          <div class="row-num"><span class="big">${fmtRub(r.withDed)}</span><span class="ret">${ret}</span></div>
+        </div>
+        <div class="bars">
+          <div class="bar" role="img" aria-label="${esc(aria)}"><div class="track">${segHtml}</div></div>
+          <div class="rbar rub" role="img" aria-label="${esc(`В рублях в ценах на ${d0}: ${fmtRub(r.realRub)}`)}" title="${esc(`В ценах на ${d0}: ${fmtRub(r.realRub)}`)}"><span style="width:${pc(r.realRub)}%"></span></div>
+          <div class="rbar usd" role="img" aria-label="${esc(`В долларах в ценах на ${d0}: ${usd(r.realUsd)}`)}" title="${esc(`В долларах в ценах на ${d0}: ${usd(r.realUsd)} — это ${fmtRub(r.realUsdInRub0)} по курсу на дату покупки`)}"><span style="width:${pc(r.realUsdInRub0)}%"></span></div>
+          <span class="mark" style="left:${pc(S0)}%"></span>
+        </div>
+        <ul class="real-cap">
+          <li><span class="sw rub" aria-hidden="true"></span><span><b>${fmtRub(r.realRub)}</b> в ценах на ${d0}, ${realTxt(r.realRubRet, r.realRubCagr, r.T)}</span></li>
+          <li><span class="sw usd" aria-hidden="true"></span><span><b>${usd(r.realUsd)}</b> в долларах тех же цен (вложили ${usd(r.initUsd)}), ${realTxt(r.realUsdRet, r.realUsdCagr, r.T)}</span></li>
+        </ul>
+      </div>`;
+    }).join("");
+    if (!P.realistic && S0 < 2.5e6) {
+      nr.hidden = false;
+      nr.textContent = `Минимальные комиссии и лоты здесь не учтены. При сумме ${fmtRub(S0, true)} они заметно меняют результат через Global — переключите режим вверху.`;
+    } else nr.hidden = true;
+  }
+
+  function renderTable() {
+    const shown = KINDS.filter(k => P.show[k]);
+    const t = $("#tbl");
+    if (!shown.length) { t.innerHTML = ""; $("#tblNote").textContent = ""; return; }
+    const many = shown.length > 1;
+    const bestN = Math.max(...shown.map(k => R[k].withDed));
+    const bestR = Math.max(...shown.map(k => R[k].realRub));
+    const bestU = Math.max(...shown.map(k => R[k].realUsd));
+    const cls = (v, b) => (many && Math.abs(v - b) < 0.005 ? "best" : "");
+    const rows = shown.map(k => {
+      const r = R[k];
+      return `<tr><td title="${esc(NAMES[k])}">${esc(SHORT[k])}</td>
+        <td class="${cls(r.withDed, bestN)}">${fmtRub(r.withDed)}${r.deduction > 0.005 ? `<span class="sub">вкл. вычет ${fmtRub(r.deduction, true)}</span>` : ""}</td>
+        <td>${signPct(r.cagr)}</td>
+        <td class="${cls(r.realRub, bestR)}">${fmtRub(r.realRub)}<span class="sub">${signPct(r.realRubCagr)} в год</span></td>
+        <td class="${cls(r.realUsd, bestU)}">${usd(r.realUsd)}<span class="sub">${signPct(r.realUsdCagr)} в год</span></td>
+        <td>${fmtRub(r.feesTotal)}</td><td>${r.mk === "ru" ? "—" : fmtRub(r.taxForeign)}</td><td>${fmtRub(r.taxRu)}</td></tr>`;
+    }).join("");
+    t.innerHTML = `<thead><tr><th scope="col">Вариант</th><th scope="col">На руках</th><th scope="col">Годовых</th><th scope="col">Реально, ₽</th><th scope="col">Реально, $</th><th scope="col">Комиссии и обмен</th><th scope="col">Налог за рубежом</th><th scope="col">НДФЛ</th></tr></thead><tbody>${rows}</tbody>`;
+    const r0 = R[shown[0]];
+    $("#tblNote").textContent = `«Реально» — в ценах на ${fmtDate(r0.start)}: рубли очищены от рублёвой инфляции, доллары — от долларовой. В долларах вложено ${usd(r0.initUsd)} по курсу на дату покупки.`;
+  }
+
+  function renderTabs() {
+    const shown = KINDS.filter(k => P.show[k]);
+    if (!shown.includes(P.ui.tab)) P.ui.tab = shown[0] || "us";
+    $("#tabs").innerHTML = shown.map(k => `<button type="button" role="tab" class="tab" id="tab-${k}" data-tab="${k}" aria-controls="detail" aria-selected="${k === P.ui.tab}" tabindex="${k === P.ui.tab ? 0 : -1}" title="${esc(NAMES[k])}">${esc(SHORT[k])}</button>`).join("");
+  }
+
+  function ledger(r) {
+    const L = [];
+    const add = (label, val, cls = "") => L.push({ label, val, cls });
+    add("Вложено", fmtRub(r.S0, true));
+    if (r.mk !== "ru") { add("Комиссия за зачисление", neg(r.fees.deposit)); add("Потери на обмене валют", neg(r.fees.fx)); }
+    add("Комиссии за сделки и сборы", neg(r.fees.trade));
+    if (r.fees.maint > 0.005) add("Обслуживание счёта", neg(r.fees.maint));
+    if (r.mk !== "ru") add("Комиссия за вывод", neg(r.fees.withdraw));
+    add("Дивиденды до налогов", fmtRub(r.divGrossRub));
+    if (r.mk !== "ru") add("Налог у источника", neg(r.taxForeign));
+    add("НДФЛ с дивидендов", neg(r.ruDiv));
+    add("Прибыль при продаже, в рублях", fmtRub(r.grossGain));
+    if (r.ldvExempt > 0.005) add("из неё освобождено льготой за 3 года", fmtRub(r.ldvExempt), "muted");
+    if (r.kind === "iis" && r.iisExempt > 0.005) add("из неё освобождено ИИС-3", fmtRub(r.iisExempt), "muted");
+    add("НДФЛ с прибыли", neg(r.ruGain));
+    add("На руках", fmtRub(r.final), "total");
+    if (r.kind === "iis") add("Вычет на взнос от ФНС", r.deduction > 0.005 ? "+" + fmtRub(r.deduction, true) : "0\u00a0₽");
+    const d0 = fmtDate(r.start);
+    const withD = r.deduction > 0.005 ? ", с вычетом" : "";
+    add(`В ценах на ${d0}${withD}`, fmtRub(r.realRub), "real gap");
+    add(r.T > 1 ? "реальная доходность в год" : "реальная доходность", signPct(r.T > 1 ? r.realRubCagr : r.realRubRet), "muted");
+    add("Вложено в долларах", usd(r.initUsd));
+    add(`На руках в долларах${withD}`, usd(r.nomUsd));
+    add(`В долларах в ценах на ${d0}`, usd(r.realUsd), "real");
+    add(r.T > 1 ? "реальная доходность в долларах в год" : "реальная доходность в долларах", signPct(r.T > 1 ? r.realUsdCagr : r.realUsdRet), "muted");
+    add("Без налогов и комиссий было бы", fmtRub(r.ideal), "muted gap");
+    return L;
+  }
+
+  function calendar(r) {
+    const ev = [];
+    const cur = r.cur;
+    const real = !!P.realistic;
+    const lotWord = r.mk === "us" || (r.mk === "ru" && (+P.ruLot || 1) === 1) ? "бумагу" : "лот";
+    const buy = r.log.find(x => x.type === "buy");
+    const bText = b => (b && b.units > 0
+      ? (real ? `Куплено ${fmtUnits(b.units, true)} на ${fmtCur(b.value, cur)}` : `Куплено на ${fmtCur(b.value, cur)}`) + `, комиссии ${fmtCur(b.fees.total, cur)}.`
+      : "Покупка не состоялась — см. предупреждение.");
+    if (r.mk === "ru") {
+      if (r.kind === "iis") ev.push({ d: r.start, c: "money", t: "Взнос на ИИС-3 и покупка", x: `Взнос ${fmtRub(r.S0, true)}. Минимальный срок для счёта, открытого в ${r.y0} году, — ${yearsTxt(r.minTerm)}. ${bText(buy.b)}` });
+      else ev.push({ d: r.start, c: "money", t: "Пополнение и покупка", x: `Пополнение через СБП бесплатно. ${bText(buy.b)}` });
+    } else {
+      ev.push({ d: r.start, c: "money", t: "Завод денег и покупка", x: `Зачислено ${fmtRub(r.S0, true)}: комиссия за зачисление ${fmtRub(r.fees.deposit)}, потери на обмене ≈ ${fmtRub(r.fxIn || 0)}. ${bText(buy.b)} Налогов нет.` });
+    }
+    const thr = Math.max(0, +P.reinvestMaxFeePct >= 0 ? +P.reinvestMaxFeePct : 1) / 100;
+    const oneReinv = L => {
+      if (!P.reinvest) return "Деньги остались на счёте.";
+      if (L.b && L.b.units > 0) return real ? `Реинвестировано: ${fmtUnits(L.b.units, true)} на ${fmtCur(L.b.value, cur)}.` : `Реинвестировано ${fmtCur(L.b.value, cur)}.`;
+      if (L.b && L.b.costly) return `Покупку отложили: комиссия была бы больше ${fmtRate(thr)} суммы — деньги ждут на счёте.`;
+      return `На ${lotWord} не хватило — деньги остались на счёте.`;
+    };
+    const groups = new Map();
+    for (const L of r.log.filter(x => x.type === "div")) { if (!groups.has(L.yr)) groups.set(L.yr, []); groups.get(L.yr).push(L); }
+    for (const [yr, arr] of groups) {
+      const sum = f => arr.reduce((s, L) => s + (f(L) || 0), 0);
+      const n = arr.length;
+      const grossRub = sum(L => L.grossRub), whtRub = sum(L => L.whtRub), withheldRub = sum(L => L.withheldRub);
+      if (n === 1) {
+        const L = arr[0];
+        if (r.mk === "ru") ev.push({ d: L.date, c: "money", t: "Дивиденд", x: `${fmtRub(grossRub)} до налога; НДФЛ 13% (${fmtRub(withheldRub)}) удержан при выплате, пришло ${fmtRub(L.net)}. ${oneReinv(L)}` });
+        else ev.push({ d: L.date, c: "money", t: "Дивиденд", x: `${fmtCur(L.gross, cur)} до налога (≈ ${fmtRub(grossRub)}). Удержано у источника ${fmtRub(whtRub)}${grossRub > 0 ? ` (${fmtRate(whtRub / grossRub)})` : ""}. ${oneReinv(L)} Российский НДФЛ — в записи за ${yr} год.` });
+        continue;
+      }
+      const bought = arr.filter(L => L.b && L.b.units > 0);
+      const bVal = bought.reduce((s, L) => s + L.b.value, 0), bUnits = bought.reduce((s, L) => s + L.b.units, 0);
+      const what = `${real ? fmtUnits(bUnits, true) + " на " : ""}${fmtCur(bVal, cur)}`;
+      let rt;
+      if (!P.reinvest) rt = "Деньги остались на счёте.";
+      else if (bought.length === n) rt = `Все выплаты реинвестированы: ${what}.`;
+      else if (!bought.length) rt = "Ни одну выплату не реинвестировали — деньги копились на счёте.";
+      else rt = `Покупки прошли ${bought.length} ${plural(bought.length, ["раз", "раза", "раз"])} из ${n}: ${what}; между ними деньги копились на счёте.`;
+      const head = `${n} ${plural(n, ["выплата", "выплаты", "выплат"])} с ${dm(arr[0].date)} по ${dm(arr[n - 1].date)}`;
+      if (r.mk === "ru") ev.push({ d: arr[0].date, c: "money", t: `Дивиденды в ${yr} году`, x: `${head}: ${fmtRub(grossRub)} до налога; НДФЛ 13% (${fmtRub(withheldRub)}) удерживается при каждой выплате. ${rt}` });
+      else ev.push({ d: arr[0].date, c: "money", t: `Дивиденды в ${yr} году`, x: `${head}: ${fmtCur(sum(L => L.gross), cur)} до налога (≈ ${fmtRub(grossRub)}). Удержано у источника ${fmtRub(whtRub)}${grossRub > 0 ? ` (${fmtRate(whtRub / grossRub)})` : ""}. ${rt} Российский НДФЛ — в записи за ${yr} год.` });
+    }
+    const ys = Object.keys(r.years).map(Number).sort((a, b) => a - b);
+    for (const y of ys) {
+      const Y = r.years[y];
+      if (!(Y.div > 0.005)) continue;
+      if (r.mk === "ru") {
+        const extra = Y.divTaxGross - Y.withheld;
+        if (extra > 0.5) ev.push({ d: ymd(y, 12, 31), c: "tax", t: `Доплата НДФЛ с дивидендов за ${y}`, x: `${fmtRub(extra)} сверх удержанных 13%: ставка выше из-за размера дохода. Сумму пришлёт ФНС в уведомлении, оплата до 01.12.${y + 1}.` });
+        continue;
+      }
+      if (r.etf) {
+        const pay = Y.divTax > 0.005 ? ` Оплата до 15.07.${y + 1}.` : "";
+        ev.push({ d: ymd(y + 1, 4, 30), c: "tax", t: `3-НДФЛ за ${y}: дивиденды ETF`, x: `Дивиденды ${fmtRub(Y.div)}, российский налог ${fmtRub(Y.divTaxGross)}${P.creditForeign ? `, зачёт удержанного за рубежом ${fmtRub(Y.credit)}` : ", без зачёта"} — к доплате ${fmtRub(Y.divTax)}. По дивидендам ETF Финам не налоговый агент: декларацию подаёте сами, даже если доплачивать нечего.${pay}` });
+      } else {
+        const diff = Y.divTaxGross - Y.divTax;
+        if (P.creditForeign && diff > 0.005) ev.push({ d: ymd(y, 12, 31), c: "tax", t: `НДФЛ с дивидендов за ${y}`, x: `После зачёта налога, удержанного за рубежом, к уплате ${fmtRub(Y.divTax)}. Но Финам по практике 2025 года удерживает налог без зачёта — ${fmtRub(Y.divTaxGross)} из рублей на других ваших счетах в Финаме. Излишек ${fmtRub(diff)} возвращают по заявлению брокеру или через 3-НДФЛ за ${y} (в течение трёх лет).` });
+        else if (Y.divTax > 0.005) ev.push({ d: ymd(y, 12, 31), c: "tax", t: `НДФЛ с дивидендов за ${y}`, x: `${fmtRub(Y.divTax)}. Финам удерживает его из рублей на других ваших счетах в Финаме (не ИИС). Если их там нет — сообщит в ФНС до 25.02.${y + 1}, оплата по уведомлению до 01.12.${y + 1}.` });
+      }
+    }
+    const S = r.log.find(x => x.type === "sell");
+    if (S && S.units > 0) {
+      let x = (real ? `Продано ${fmtUnits(S.units, true)} на ${fmtCur(S.value, cur)}` : `Продано на ${fmtCur(S.value, cur)}`) + `, комиссии ${fmtCur(S.fees.total, cur)}. Прибыль в рублях${r.mk !== "ru" ? " по курсам ЦБ на даты покупок и продажи" : ""}: ${fmtRub(r.grossGain)}.`;
+      if (r.mk !== "ru" && (+P.fxChange || 0) !== 0) x += " Сюда входит и изменение курса валюты.";
+      if (r.ldvExempt > 0.005) x += ` Льгота за 3 года владения освободила ${fmtRub(r.ldvExempt)}.`;
+      ev.push({ d: r.saleDate, c: "money", t: r.kind === "iis" ? "Продажа и закрытие ИИС-3" : "Продажа", x });
+    }
+    if (r.mk !== "ru") {
+      ev.push({ d: r.saleDate, c: "money", t: "Обмен в рубли и вывод", x: `Потери на обмене ≈ ${fmtRub(r.fxOut || 0)}, комиссия за вывод ${fmtRub(r.fees.withdraw)}. Пришло на банковский счёт ${fmtRub(r.received)}. Выводить можно только в тот банк и ту страну, откуда заводили.` });
+      const Ys = r.years[r.ySale] || { gainTax: 0 };
+      if (Ys.gainTax > 0.005) ev.push({ d: ymd(r.ySale, 12, 31), c: "tax", t: `НДФЛ с прибыли за ${r.ySale}`, x: `${fmtRub(Ys.gainTax)}. Финам посчитает налог по итогам года и удержит из рублей на других ваших счетах в Финаме (не ИИС). Если их там нет — сообщит в ФНС до 25.02.${r.ySale + 1}, оплата по уведомлению до 01.12.${r.ySale + 1}.${r.etf ? ` По ETF уточните у Финама, считает ли он этот налог сам; если нет — это тоже 3-НДФЛ до 30.04.${r.ySale + 1}.` : ""}` });
+      else if (r.grossGain < -0.005) ev.push({ d: ymd(r.ySale, 12, 31), c: "tax", t: `НДФЛ с прибыли за ${r.ySale}`, x: `Налога нет: в рублях убыток ${fmtRub(-r.grossGain)}. Его можно зачесть против прибыли по другим бумагам в том же году.` });
+      for (let y = r.y0; y <= r.ySale; y++) ev.push({ d: ymd(y + 1, 6, 1), c: "report", t: `Отчёт о движении средств за ${y}`, x: y === r.y0 ? "Первый — с даты открытия счёта. Кипр исключён из списка стран автообмена с Россией, поэтому отчёт нужен при любой сумме." : "По счёту на Кипре — при любой сумме." });
+      ev.push({ d: addMonths(r.saleDate, 1), c: "report", t: "Если закрываете счёт", x: "Уведомить ФНС о закрытии зарубежного счёта — в течение месяца." });
+    } else {
+      const Ys = r.years[r.ySale] || { gainTax: 0 };
+      if (r.kind === "iis") {
+        if (r.iisKept) ev.push({ d: r.saleDate, c: "tax", t: "НДФЛ с прибыли", x: `Не платится: счёт открыт ${yearsTxt(r.T)}, прибыль ${fmtRub(r.iisExempt)} освобождена (лимит 30 млн ₽). Налог удержан только с дивидендов.` });
+        else ev.push({ d: r.saleDate, c: "tax", t: "НДФЛ с прибыли", x: `Раньше ${yearsTxt(r.minTerm)} льготы ИИС-3 не работают: брокер удержит ${fmtRub(Ys.gainTax)} при закрытии счёта.${r.deductionPotential > 0.005 ? " Если вы уже получили вычет на взнос, его придётся вернуть." : ""}` });
+        if (r.iisKept) ev.push({ d: ymd(r.y0 + 1, 1, 1), c: r.deduction > 0.005 ? "money" : "report", t: `Вычет на взнос за ${r.y0}`, x: r.deduction > 0.005 ? `Вернут ${fmtRub(r.deduction, true)}: 3-НДФЛ можно подать с 1 января ${r.y0 + 1} или оформить вычет в упрощённом порядке через брокера.` : "Вычета не будет: нужен доход, облагаемый НДФЛ, — укажите его в блоке «Налоги»." });
+        else ev.push({ d: ymd(r.y0 + 1, 1, 1), c: "report", t: "Вычет на взнос", x: `Брать не стоит: при закрытии счёта раньше ${yearsTxt(r.minTerm)} вычет (${fmtRub(r.deductionPotential, true)}) придётся вернуть.` });
+      } else {
+        if (Ys.gainTax > 0.005) ev.push({ d: r.saleDate, c: "tax", t: "НДФЛ с прибыли", x: `${fmtRub(Ys.gainTax)} — брокер удержит при выводе денег (или по итогам года). Декларация не нужна.` });
+        else if (r.grossGain < -0.005) ev.push({ d: r.saleDate, c: "tax", t: "НДФЛ с прибыли", x: `Налога нет: убыток ${fmtRub(-r.grossGain)} уменьшит прибыль по другим бумагам в этом году.` });
+        else if (r.ldvExempt > 0.005) ev.push({ d: r.saleDate, c: "tax", t: "НДФЛ с прибыли", x: "Налога нет: сработала льгота за 3 года владения." });
+      }
+    }
+    return ev.map((e, i) => ({ ...e, i })).sort((a, b) => a.d - b.d || a.i - b.i);
+  }
+
+  function renderDetail() {
+    const k = P.ui.tab;
+    const box = $("#detail");
+    const r = R[k];
+    if (!r || !P.show[k]) { box.innerHTML = ""; return; }
+    box.setAttribute("aria-labelledby", "tab-" + k);
+    const warn = r.warnings.length ? `<div class="warn"><ul>${r.warnings.map(w => `<li>${esc(w.t)}</li>`).join("")}</ul></div>` : "";
+    const led = ledger(r).map(x => `<li class="${x.cls}"><span class="lbl">${esc(x.label)}</span><span class="dots" aria-hidden="true"></span><span class="val">${x.val}</span></li>`).join("");
+    const cal = calendar(r).map(e => `<li class="${e.c}"><time datetime="${iso(e.d)}">${fmtDate(e.d)}</time><div><div class="ev-title">${esc(e.t)}</div><div class="ev-text">${esc(e.x)}</div></div></li>`).join("");
+    box.innerHTML = `${warn}<div class="detail-grid"><div><h3>Расчётный лист</h3><ul class="ledger">${led}</ul></div><div><h3>Что и когда платить</h3><ol class="cal">${cal}</ol></div></div>`;
+  }
+
+  function update() {
+    R = runAll(P);
+    renderHead();
+    renderWarnings();
+    renderBars();
+    renderTable();
+    renderTabs();
+    renderDetail();
+  }
+
+  function selectTab(k, focus) {
+    P.ui.tab = k; save(); renderTabs(); renderDetail();
+    if (focus) { const b = document.getElementById("tab-" + k); if (b) b.focus(); }
+  }
+  $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) selectTab(b.dataset.tab, true); });
+  $("#tabs").addEventListener("keydown", e => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const shown = KINDS.filter(k => P.show[k]);
+    if (!shown.length) return;
+    let i = shown.indexOf(P.ui.tab);
+    if (e.key === "ArrowRight") i = (i + 1) % shown.length;
+    else if (e.key === "ArrowLeft") i = (i - 1 + shown.length) % shown.length;
+    else if (e.key === "Home") i = 0; else i = shown.length - 1;
+    e.preventDefault();
+    selectTab(shown[i], true);
+  });
+  $$("[data-k]").forEach(el => {
+    const evt = el.tagName === "SELECT" || el.type === "checkbox" || el.type === "radio" || el.type === "date" ? "change" : "input";
+    el.addEventListener(evt, () => { read(el); save(); update(); });
+  });
+  $("#reset").addEventListener("click", () => {
+    const tab = P.ui.tab;
+    P = clone(DEFAULTS); P.ui = { tab };
+    fill(); save(); update();
+  });
+
+  fill();
+  update();
+})();
+</script>
+</body>
+</html>
